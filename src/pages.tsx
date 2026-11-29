@@ -260,12 +260,12 @@ export function ChatPage({ lang, showToast }: P) {
           </div>
           <div className="conv-scroll">
             {list.map(o => (
-              <div key={o.id} className={`conv${sel === o.id ? ' on' : ''}`} onClick={() => { setSel(o.id); setRead([...read, o.id]); setMore(false); }}>
-                <div className="av">{o.name[0]}</div>
+              <div key={o.id} className={`conv${sel === o.id ? ' on' : ''}${unread(o) > 0 ? ' is-unread' : ''}`} onClick={() => { setSel(o.id); setRead([...read, o.id]); setMore(false); }}>
+                <div className="av-wrap"><div className="av">{o.name[0]}</div><span className="wa-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.700-1.100-4.400-3.900-4.600-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg></span></div>
                 <div className="conv-body">
-                  <div className="row-between"><b>{o.name}</b><span className="muted small">{new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></div>
-                  <div className="muted small">#{o.id} · {o.phone}</div>
+                  <div className="conv-top"><b className="conv-name">{o.name}</b><span className="conv-meta"><span className="conv-id">#{o.id}</span><span className="conv-date">{new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, {new Date(o.date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span></span></div>
                   <div className="muted small clamp1">{(sent[o.id] || []).length ? 'You: ' + sent[o.id][sent[o.id].length - 1] : o.lastMsg}</div>
+                  <div className="muted small conv-phone">{o.phone}</div>
                 </div>
                 {unread(o) > 0 && <span className="unread">{unread(o)}</span>}
               </div>

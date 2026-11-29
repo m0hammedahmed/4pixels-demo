@@ -1146,3 +1146,17 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .thread-head .assign,.thread-head .btn{order:6}
 .thread-head .assign{flex:1 1 40% !important}
 }
+.conv-scroll{padding:6px 10px 10px !important}
+.conv{display:flex !important;align-items:center;gap:12px;background:#fff !important;border:1px solid #e8eef5 !important;border-radius:16px !important;margin:0 0 10px !important;padding:12px 14px !important;position:relative;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.conv.is-unread{background:#fff1f2 !important;border-color:#fecdd3 !important}
+.conv.on{border-color:#7dd3fc !important;background:#f0f9ff !important}
+.av-wrap{position:relative;flex:0 0 auto}
+.wa-badge{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#25d366;border:2px solid #fff;display:grid;place-items:center}
+.conv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.conv-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.conv-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.conv-id{border:1px solid #cbd5e1;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600;color:#334155;background:#fff}
+.conv-date{font-size:12px;color:#94a3b8;white-space:nowrap}
+.conv-phone{font-size:12px;margin-top:2px}
+.conv .unread{position:absolute;right:10px;bottom:10px}
+.conv .conv-body{flex:1 1 auto;min-width:0}
