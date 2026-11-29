@@ -1160,3 +1160,8 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .conv-phone{font-size:12px;margin-top:2px}
 .conv .unread{position:absolute;right:10px;bottom:10px}
 .conv .conv-body{flex:1 1 auto;min-width:0}
+.conv-scroll{overflow-x:hidden !important}
+.conv{box-sizing:border-box;width:100%}
+.conv-name{font-weight:700 !important}
+.conv .unread{top:auto !important;bottom:12px !important;right:12px !important;left:auto !important}
+.conv.is-unread.on{background:#fff1f2 !important;border-color:#7dd3fc !important}
