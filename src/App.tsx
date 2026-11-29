@@ -938,7 +938,7 @@ function AuthPage({ lang, setLang, go, onDone }: { mode: string; lang: Lang; set
 
 function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: Lang) => void; go: (p: string) => void; onDone: () => void }) {
   const ar = lang === 'ar';
-  const [step, setStep] = useState<'shopify' | 'wa'>('shopify');
+  const [step, setStep] = useState<'shopify' | 'wa'>('wa');
   const [domain, setDomain] = useState('cairo-streetwear.myshopify.com');
   const [phase, setPhase] = useState<'idle' | 'auth' | 'sync'>('idle');
   const [pct, setPct] = useState(0);
@@ -950,7 +950,7 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
     window.setTimeout(() => {
       setPhase('sync');
       let p = 0;
-      const iv = window.setInterval(() => { p += 12; setPct(Math.min(p, 100)); if (p >= 100) { window.clearInterval(iv); window.setTimeout(() => setStep('wa'), 400); } }, 220);
+      const iv = window.setInterval(() => { p += 12; setPct(Math.min(p, 100)); if (p >= 100) { window.clearInterval(iv); window.setTimeout(() => onDone(), 400); } }, 220);
     }, 1100);
   };
   const startWa = () => {
@@ -958,14 +958,14 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
     if (mode === 'new') window.setTimeout(() => setWph('ok'), 1500);
   };
   const scanned = () => { setWph('verify'); window.setTimeout(() => setWph('ok'), 1500); };
-  const cur = step === 'shopify' ? 1 : 2;
-  const steps = [ar ? 'إنشاء الحساب' : 'Account', 'Shopify', 'WhatsApp', ar ? 'لوحة التحكم' : 'Dashboard'];
+  const cur = step === 'wa' ? 1 : 2;
+  const steps = [ar ? 'إنشاء الحساب' : 'Account', 'WhatsApp', ar ? 'Shopify (اختياري)' : 'Shopify (optional)', ar ? 'لوحة التحكم' : 'Dashboard'];
   return (
     <AuthShell lang={lang} setLang={setLang} go={go}>
       <div className="auth-card">
         <div className="stepper">{steps.map((s, i) => <div key={s} className={`st${i < cur ? ' done' : ''}${i === cur ? ' cur' : ''}`}><span>{i < cur ? '✓' : i + 1}</span>{s}</div>)}</div>
         {step === 'shopify' ? (<>
-          <p className="eyebrow">{ar ? 'الخطوة 2 من 3' : 'STEP 2 OF 3'}</p>
+          <p className="eyebrow">{ar ? 'الخطوة 3 من 3 · اختياري' : 'STEP 3 OF 3 · OPTIONAL'}</p>
           <h1>{ar ? 'اربط متجر Shopify' : 'Connect your Shopify store'}</h1>
           <p className="muted">{ar ? 'هنسحب الأوردرات والعملاء والمنتجات تلقائياً، وكل أوردر جديد بيظهر لحظياً.' : 'We sync orders, customers and products automatically, and new orders appear in real time.'}</p>
           <div className="field"><label>{ar ? 'دومين المتجر' : 'Store domain'}</label><input value={domain} onChange={e => setDomain(e.target.value)} disabled={phase !== 'idle'} /></div>
@@ -973,9 +973,9 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
           {phase === 'auth' && <div className="sync-box"><div className="spin" />{ar ? 'بنفتح صلاحيات Shopify...' : 'Authorizing with Shopify...'}</div>}
           {phase === 'sync' && <div className="sync-box col"><div>{ar ? 'بنسحب الأوردرات والعملاء...' : 'Syncing orders and customers...'} <b>{Math.round(pct * 3.12)} {ar ? 'أوردر' : 'orders'} · {Math.round(pct * 1.48)} {ar ? 'عميل' : 'customers'}</b></div><div className="bar-track"><div style={{ width: `${pct}%`, height: '100%', background: 'var(--accent)', borderRadius: 100, transition: 'width .2s' }} /></div></div>}
           <p className="trust"><I n="check" size={13} />{ar ? 'قراءة فقط على أوردراتك. مبنبعتش أي رسالة من غير موافقتك.' : 'Read-only access to your orders. We never message customers without your approval.'}</p>
-          <button className="link-btn" onClick={() => setStep('wa')}>{ar ? 'تخطي دلوقتي' : 'Skip for now'}</button>
+          <button className="link-btn" onClick={onDone}>{ar ? 'تخطي دلوقتي' : 'Skip for now'}</button>
         </>) : (<>
-          <p className="eyebrow">{ar ? 'الخطوة 3 من 3' : 'STEP 3 OF 3'}</p>
+          <p className="eyebrow">{ar ? 'الخطوة 2 من 3' : 'STEP 2 OF 3'}</p>
           <h1>{ar ? 'اربط واتساب بزنس' : 'Connect WhatsApp Business'}</h1>
           <p className="muted">{ar ? 'اختار إزاي عايز تربط الرقم اللي عملاءك بيكلموك عليه.' : 'Choose how to link the number your customers already message.'}</p>
           {wph === 'idle' && (<>
@@ -994,10 +994,10 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
           {wph === 'verify' && <div className="sync-box"><div className="spin" />{ar ? 'بنتأكد من الربط ومزامنة المحادثات...' : 'Verifying and syncing your chats...'}</div>}
           {wph === 'ok' && (<>
             <div className="sync-box" style={{ color: '#047857' }}><I n="check" size={16} />{ar ? 'الرقم' : 'Number'} {num} {ar ? 'اتربط بنجاح' : 'is connected'}</div>
-            <button className="btn btn-primary btn-block" onClick={onDone}>{ar ? 'افتح لوحة التحكم' : 'Go to dashboard'}</button>
+            <button className="btn btn-primary btn-block" onClick={onDone}>{ar ? 'افتح لوحة التحكم' : 'Go to dashboard'}</button><button className="link-btn" onClick={() => setStep('shopify')}>{ar ? 'اربط Shopify كمان (اختياري)' : 'Also connect Shopify (optional)'}</button>
           </>)}
           <p className="trust"><I n="check" size={13} />{ar ? 'رسايلك بتفضل على رقمك، ومحادثاتك الحالية مش بتتمسح.' : 'Your chats stay on your number. Nothing is deleted or sent without your approval.'}</p>
-          {wph !== 'ok' && <button className="link-btn" onClick={onDone}>{ar ? 'تخطي دلوقتي' : 'Skip for now'}</button>}
+          {wph !== 'ok' && <button className="link-btn" onClick={() => setStep('shopify')}>{ar ? 'تخطي دلوقتي' : 'Skip for now'}</button>}
         </>)}
       </div>
     </AuthShell>
