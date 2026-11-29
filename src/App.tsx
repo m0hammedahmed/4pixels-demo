@@ -967,7 +967,7 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
       <div className="auth-card">
         <div className="stepper">{steps.map((s, i) => <div key={s} className={`st${i < cur ? ' done' : ''}${i === cur ? ' cur' : ''}`}><span>{i < cur ? '✓' : i + 1}</span>{s}</div>)}</div>
         {step === 'choose' ? (<>
-          <p className="eyebrow">{ar ? 'الخطوة 2' : 'STEP 2'}</p>
+          <p className="eyebrow">{ar ? 'جهّز مساحتك' : 'SET UP YOUR WORKSPACE'}</p>
           <h1>{ar ? 'إزاي بتبيع؟' : 'How do you sell?'}</h1>
           <p className="muted">{ar ? 'اختار اللي يناسبك وهنجهز لك لوحة التحكم على قده.' : 'Pick the one that fits you and we will set up your dashboard for it.'}</p>
           <div className="opt-list">
@@ -985,7 +985,7 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
           <p className="trust"><I n="check" size={13} />{ar ? 'قراءة فقط على أوردراتك. مبنبعتش أي رسالة من غير موافقتك.' : 'Read-only access to your orders. We never message customers without your approval.'}</p>
           <button className="link-btn" onClick={() => setStep('wa')}>{ar ? 'تخطي دلوقتي' : 'Skip for now'}</button>
         </>) : (<>
-          <p className="eyebrow">{path === 'wa' ? (ar ? 'الخطوة 3 من 3' : 'STEP 3 OF 3') : (ar ? 'الخطوة 3 من 3' : 'STEP 3 OF 3')}</p>
+          <p className="eyebrow">{path === 'wa' ? (ar ? 'الخطوة 2 من 2' : 'STEP 2 OF 2') : (ar ? 'الخطوة 3 من 3' : 'STEP 3 OF 3')}</p>
           <h1>{ar ? 'اربط واتساب بزنس' : 'Connect WhatsApp Business'}</h1>
           <p className="muted">{ar ? 'اختار إزاي عايز تربط الرقم اللي عملاءك بيكلموك عليه.' : 'Choose how to link the number your customers already message.'}</p>
           {wph === 'idle' && (<>

@@ -1165,3 +1165,6 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .conv-name{font-weight:700 !important}
 .conv .unread{top:auto !important;bottom:12px !important;right:12px !important;left:auto !important}
 .conv.is-unread.on{background:#fff1f2 !important;border-color:#7dd3fc !important}
+.wa-tile{text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px;border:1px solid #e0f2fe}
+.wa-tile:hover{border-color:#7dd3fc}
+.wa-tile-ic{width:38px;height:38px;border-radius:12px;background:#e0f2fe;color:#0284c7;display:grid;place-items:center}

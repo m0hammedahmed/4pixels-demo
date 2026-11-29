@@ -74,8 +74,17 @@ export function DashboardPage({ lang, showToast, go }: P) {
   const recent = [...scoped].sort((a, b) => b.date - a.date).slice(0, 5);
   const top = products.slice(0, 5); const topMax = Math.max(1, ...top.map(p => mode === 'revenue' ? p.value : p.qty));
   const steps: [string, string, string, string][] = [...((typeof localStorage !== 'undefined' && localStorage.getItem('fp-path') === 'wa') ? [['1', 'Send your first campaign', 'Bulk message your opted-in customers', 'templates']] : [['1', 'Connect Shopify', 'Link your store so orders flow in', 'settings']]) as [string, string, string, string][], ['2', 'Connect WhatsApp', 'Pair the number customers will hear from', 'settings'], ['3', 'Set up messages', 'Approve confirmation and follow-up templates', 'templates'], ['4', 'Send your first SMS', 'Reach customers who are not on WhatsApp', 'sms']];
+  const waOnly = typeof localStorage !== 'undefined' && localStorage.getItem('fp-path') === 'wa';
+  const custCount = new Set(ORDERS.map(o => o.phone)).size;
+  const ar_ = lang === 'ar';
+  const waTiles: [string, string, string, string][] = [[ar_ ? 'الشات' : 'Chat', ar_ ? 'رد على العملاء من صندوق واحد مشترك' : 'Answer customers from one shared inbox', 'chats', 'chats'], [ar_ ? 'العملاء' : 'Customers', ar_ ? custCount + ' جهة اتصال في النسخة التجريبية' : custCount + ' contacts in this demo', 'customers', 'inbox'], [ar_ ? 'التسويق' : 'Marketing', ar_ ? 'ابعت تمبليتات واتساب المعتمدة بشكل جماعي' : 'Send approved WhatsApp templates in bulk', 'templates', 'templates'], ['SMS', ar_ ? 'وصّل للعملاء اللي مش على واتساب' : 'Reach customers who are not on WhatsApp', 'sms', 'sms']];
   return (
     <div className="dash">
+      {waOnly && <>
+        <div className="card card-pad"><h3 className="h3">{tr(lang, 'Your WhatsApp Business workspace', 'مساحة واتساب بزنس بتاعتك')}</h3><p className="muted small" style={{ margin: '4px 0 0' }}>{tr(lang, 'Chat with customers, manage contacts and send bulk messages. Sample data.', 'اتكلم مع العملاء وإدارة جهات الاتصال وابعت رسايل جماعية. بيانات تجريبية.')}</p></div>
+        <div className="kpi-grid kpi-4" style={{ marginTop: 20 }}>{waTiles.map(([t, d, k, ic]) => <button key={t} className="card kpi wa-tile" onClick={() => go(k)}><span className="wa-tile-ic"><I n={ic} size={20} /></span><div className="kpi-v" style={{ fontSize: 20 }}>{t}</div><div className="small muted">{d}</div></button>)}</div>
+      </>}
+      {!waOnly && <>
       <div className="card card-pad dash-bar">
         <div className="chips">{['Today', 'Yesterday', 'Last 7 days', 'Last 30 days', 'This month', 'Last month'].map(k => <button key={k} className={`pill${range === k ? ' on' : ''}`} onClick={() => setRange(k)}>{k}</button>)}</div>
         <div className="dash-dates"><label>From<input className="inp" type="date" value={iso(r.from)} onChange={e => { setCustom({ from: e.target.value, to: iso(r.to - 86400000) }); setRange('Custom range'); }} /></label><label>To<input className="inp" type="date" value={iso(Math.min(r.to - 86400000, DEMO_NOW))} onChange={e => { setCustom({ from: iso(r.from), to: e.target.value }); setRange('Custom range'); }} /></label></div>
@@ -93,6 +102,7 @@ export function DashboardPage({ lang, showToast, go }: P) {
         <div className="card kpi blue"><div className="small">Requested Revenue</div><div className="kpi-v">{fmtMoney(sum(o => o.status === 'Pending' || o.status === 'Confirmed'))}</div><div className="small op">Pending and confirmed</div></div>
       </div>
       <div className="dash-cols"><ProductsPage lang={lang} showToast={showToast} go={go} embedded /></div>
+      </>}
     </div>
   );
 }
