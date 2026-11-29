@@ -960,7 +960,7 @@ function ConnectPage({ lang, setLang, go, onDone }: { lang: Lang; setLang: (l: L
   };
   const scanned = () => { setWph('verify'); window.setTimeout(() => setWph('ok'), 1500); };
   const cur = step === 'choose' ? 1 : (path === 'wa' ? 1 : (step === 'shopify' ? 1 : 2));
-  const steps = path === 'wa' && step !== 'choose' ? [ar ? 'إنشاء الحساب' : 'Account', 'WhatsApp', ar ? 'لوحة التحكم' : 'Dashboard'] : [ar ? 'إنشاء الحساب' : 'Account', 'Shopify', 'WhatsApp', ar ? 'لوحة التحكم' : 'Dashboard'];
+  const steps = step === 'choose' ? [ar ? 'إنشاء الحساب' : 'Account', ar ? 'إعدادك' : 'Your setup', ar ? 'لوحة التحكم' : 'Dashboard'] : path === 'wa' ? [ar ? 'إنشاء الحساب' : 'Account', 'WhatsApp', ar ? 'لوحة التحكم' : 'Dashboard'] : [ar ? 'إنشاء الحساب' : 'Account', 'Shopify', 'WhatsApp', ar ? 'لوحة التحكم' : 'Dashboard'];
   const choose = (pth: 'shop' | 'wa') => { setPath(pth); try { localStorage.setItem('fp-path', pth); } catch { /* ignore */ } setStep(pth === 'wa' ? 'wa' : 'shopify'); };
   return (
     <AuthShell lang={lang} setLang={setLang} go={go}>

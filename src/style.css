@@ -1168,3 +1168,4 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .wa-tile{text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px;border:1px solid #e0f2fe}
 .wa-tile:hover{border-color:#7dd3fc}
 .wa-tile-ic{width:38px;height:38px;border-radius:12px;background:#e0f2fe;color:#0284c7;display:grid;place-items:center}
+.conv .unread{right:auto !important;left:auto !important;inset-inline-end:12px !important}
