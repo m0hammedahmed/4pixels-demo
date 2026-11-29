@@ -1122,3 +1122,5 @@ table.data tbody tr:hover { background: #f1f5f9; }
 @media (prefers-reduced-motion: reduce) { .ab-node { animation: none; } }
 .ab-statement p { font-family: var(--font, "Inter", "Segoe UI", Tahoma, sans-serif) !important; }
 .ab-statement p { font-family: inherit !important; font-weight: 700 !important; }
+.thread-head .order-chip-row.in-head{border:0 !important;padding:0 !important;margin:0 !important;background:none !important;display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
+@media (max-width:760px){.thread-head{flex-wrap:wrap}.thread-head .order-chip-row.in-head{order:5;flex-basis:100%}}

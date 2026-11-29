@@ -280,11 +280,11 @@ export function ChatPage({ lang, showToast }: P) {
                 <button className="icon-btn back-btn" onClick={() => setSel(null)}><I n="back" size={16} /></button>
                 <div className="av">{cur.name[0]}</div>
                 <div className="grow"><b>{cur.name}</b><div className="muted small">{cur.phone}</div></div>
+                <div className="order-chip-row in-head">
+                  <span className="chip order-ch">Order #{cur.id}</span><span className={`chip ${STATUS_COLOR[cur.status]}`}>{statusLabel(cur.status)}</span><span className="chip green">Bosta · {cur.bostaStatus}</span><span className="muted small">{fmtMoney(cur.total)}</span>
+              </div>
                 <select className="inp assign" value={assignee[cur.id] || 'Unassigned'} onChange={e => { setAssignee({ ...assignee, [cur.id]: e.target.value }); showToast(`Assigned to ${e.target.value}`); }}>{['Unassigned', 'Mona', 'Kareem', 'Mohammed'].map(x => <option key={x}>{x}</option>)}</select>
                 <button className="btn btn-ghost btn-sm" onClick={() => setMore(!more)}>{more ? 'Hide order' : 'Order details'}</button>
-              </div>
-              <div className="order-chip-row">
-                <span className="chip order-ch">Order #{cur.id}</span><span className={`chip ${STATUS_COLOR[cur.status]}`}>{statusLabel(cur.status)}</span><span className="chip green">Bosta · {cur.bostaStatus}</span><span className="muted small">{fmtMoney(cur.total)}</span>
               </div>
               {more && (
                 <div className="info-panel">
