@@ -1124,3 +1124,15 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .ab-statement p { font-family: inherit !important; font-weight: 700 !important; }
 .thread-head .order-chip-row.in-head{border:0 !important;padding:0 !important;margin:0 !important;background:none !important;display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
 @media (max-width:760px){.thread-head{flex-wrap:wrap}.thread-head .order-chip-row.in-head{order:5;flex-basis:100%}}
+.thread-head .grow b{white-space:nowrap}
+.thread-head .grow{flex:0 0 auto !important}
+.thread-head .order-chip-row.in-head{flex:1 1 auto !important;margin-left:6px !important}
+.quick-row{display:flex;align-items:center;gap:8px;margin:0 14px;padding:8px 10px;background:#f0f9ff;border:1px solid #e0f2fe;border-radius:12px}
+.quick-bolt{font-size:13px}
+.quick-chip{border:1px solid #bae6fd;background:#fff;color:#0c4a6e;border-radius:10px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.quick-gear{margin-left:auto;border:0;background:none;color:#64748b;cursor:pointer;display:grid;place-items:center}
+.composer{align-items:center !important;gap:8px !important;border-top:0 !important}
+.comp-ic{width:38px;height:38px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;font-size:18px}
+.comp-ic.emoji{background:#fef9c3;border-color:#fde68a}
+.send-pill{width:auto !important;height:40px !important;border-radius:12px !important;padding:0 18px !important;font-weight:700}
+@media (max-width:760px){.quick-row{overflow-x:auto;margin:0 10px}.quick-chip{white-space:nowrap}}
