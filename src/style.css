@@ -1474,3 +1474,9 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .ad-table td{border:0!important;padding:5px 0!important}
 .ad-acts{max-width:none!important}
 }
+.ad-modal-bg{position:fixed;inset:0;background:rgba(15,30,50,.4);z-index:90;display:grid;place-items:center;padding:16px}
+.ad-modal{background:#fff;border-radius:20px;padding:24px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}.ad-modal p{margin:0 0 14px;font-size:15px;line-height:1.5}.ad-modal h3{margin:6px 0 12px}
+.ad-proof{background:#f4f9fd;border:1px dashed #b9cfe3;border-radius:14px;padding:22px;text-align:center;margin-bottom:12px}.ad-proof b{display:block;font-size:24px;margin:6px 0}.ad-proof small{color:#64788d}
+.ad-emptyst{text-align:center;padding:36px 20px}.ad-emptyst b{font-size:17px}
+.ad-cnt{margin-inline-start:auto;font-style:normal;background:#f59e0b;color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;font-weight:800;padding:0 6px}
+.ad-side nav button{display:flex;align-items:center}
