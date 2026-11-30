@@ -1411,3 +1411,6 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .pw-fbody p{margin:0;max-width:none}
 .pw-fmini{justify-content:flex-start}
 }
+.pw-fnode{z-index:2}
+.pw-fnode em{z-index:3;top:-6px!important;inset-inline-end:-6px!important;display:grid;place-items:center;line-height:1!important;font-size:11px!important}
+@media(max-width:900px){.pw-fnode{outline:0!important;box-shadow:0 0 0 5px #eaf5fd,0 8px 18px rgba(2,132,199,.28)}.pw-fbody{padding-top:2px}}
