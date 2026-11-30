@@ -1248,3 +1248,9 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .tab.t-gold{color:#92400e}.tab.t-green{color:#166534}.tab.t-blue{color:#075985}.tab.t-orange{color:#9a3412}.tab.t-purple{color:#5b21b6}.tab.t-red{color:#9f1239}
 .tabs-scroll .tab.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 3px rgba(2,132,199,.15)}
 .tabs-scroll .tab.on small{color:#fff!important;opacity:.85}
+/* v47 tight top spacing */
+.content{padding-top:14px!important}
+.content.content-wide{padding-top:12px!important}
+.page-head,.page-head.page-bar{margin-top:0!important;margin-bottom:12px!important}
+.dash .page-head{margin-top:0!important}
+@media(max-width:700px){.content{padding-top:10px!important}}
