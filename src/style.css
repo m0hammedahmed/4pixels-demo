@@ -1299,3 +1299,11 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .thread-col{margin-bottom:6px}
 .composer .comp-ic.emoji{background:#fef9c3;border-color:#fde68a}
 .composer .send-pill{height:42px!important;border-radius:12px!important;padding:0 22px!important;font-weight:700;box-shadow:0 4px 10px rgba(2,132,199,.22)}
+@media(max-width:700px){
+.thread-col .quick-row{flex-wrap:wrap;gap:6px;padding:8px 10px}
+.quick-chip{padding:4px 10px!important;font-size:12px!important}
+.thread-col .composer{gap:6px;padding:10px 10px 14px!important}
+.composer .comp-ic{width:36px;height:36px;flex:none}
+.composer input{min-width:0;flex:1 1 0;height:38px}
+.composer .send-pill{height:38px!important;padding:0 14px!important;flex:none}
+}
