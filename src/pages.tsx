@@ -89,17 +89,16 @@ export function DashboardPage({ lang, showToast, go }: P) {
         <div className="chips">{['Today', 'Yesterday', 'Last 7 days', 'Last 30 days', 'This month', 'Last month'].map(k => <button key={k} className={`pill${range === k ? ' on' : ''}`} onClick={() => setRange(k)}>{k}</button>)}</div>
         <div className="dash-dates"><label>From<input className="inp" type="date" value={iso(r.from)} onChange={e => { setCustom({ from: e.target.value, to: iso(r.to - 86400000) }); setRange('Custom range'); }} /></label><label>To<input className="inp" type="date" value={iso(Math.min(r.to - 86400000, DEMO_NOW))} onChange={e => { setCustom({ from: iso(r.from), to: e.target.value }); setRange('Custom range'); }} /></label></div>
         <button className="btn btn-ghost" onClick={() => showToast('Dashboard report exported (demo, no real file)')}>Export</button>
-        <label className="dash-status">Status<select className="inp" value={scope} onChange={e => setScope(e.target.value)}>{['All statuses', 'Pending', 'Confirmed', 'Confirmed & Fulfilled', 'Returned / RTO', 'Customer cancel', 'Cancelled'].map(x => <option key={x}>{x}</option>)}</select></label>
+        <label className="dash-status">Status<select className="inp" value={scope} onChange={e => setScope(e.target.value)}>{([['All statuses', '#334155'], ['Pending', '#b45309'], ['Confirmed', '#15803d'], ['Confirmed & Fulfilled', '#0369a1'], ['Returned / RTO', '#c2410c'], ['Customer cancel', '#7c3aed'], ['Cancelled', '#be123c']] as [string, string][]).map(([x, col]) => <option key={x} value={x} style={{ color: col, fontWeight: 600 }}>{x}</option>)}</select></label>
       </div>
       {!guideDone && <div className="card guide">
         <div className="row-between"><div style={{ flex: 1 }}><h3 className="h3">Welcome! Get started in 4 steps</h3><p className="muted small" style={{ margin: '2px 0 0' }}>Tap a step to jump straight in. {doneSteps.length} of 4 done.</p><div className="gbar"><i style={{ width: `${doneSteps.length * 25}%` }} /></div></div><button className="btn btn-ghost btn-sm" onClick={dismiss}>Skip, I know my way</button></div>
         <div className="guide-steps">{steps.map(([n, t, d, k]) => <button key={n} className={`guide-step${doneSteps.includes(n) ? ' done' : ''}`} onClick={() => { markStep(n); go(k); }}><span className="gs-n">{doneSteps.includes(n) ? '✓' : n}</span><span className="gs-t"><b>{t}</b><small>{d}</small></span><span className="gs-go">›</span></button>)}</div>
       </div>}
-      <div className="kpi-grid kpi-4" style={{ marginTop: 20 }}>
-        <div className="card kpi"><div className="small k-t">Total Orders</div><div className="kpi-v">{list.length}</div><div className="small muted">{range}</div></div>
-        <div className="card kpi k-blue"><div className="small k-t">Confirmed &amp; Fulfilled</div><div className="kpi-v">{cnt(o => o.status === 'Confirmed' || o.status === 'Fulfilled')}</div><div className="small muted">Moving forward</div></div>
-        <div className="card kpi dark"><div className="small">All order value</div><div className="kpi-v">{fmtMoney(sum(() => true))}</div><div className="small op">Every status</div></div>
-        <div className="card kpi blue"><div className="small">Requested Revenue</div><div className="kpi-v">{fmtMoney(sum(o => o.status === 'Pending' || o.status === 'Confirmed'))}</div><div className="small op">Pending and confirmed</div></div>
+      <div className="kpi-grid dash-kpis" style={{ marginTop: 20 }}>
+        {kpis.map(([k, v, c]) => <div key={k} className={`card kpi${c ? ' k-' + c : ''}`}><div className="small k-t">{k}</div><div className="kpi-v">{v}</div></div>)}
+        <div className="card kpi dark"><div className="small">All order value</div><div className="kpi-v">{fmtMoney(sum(() => true))}</div><div className="small op">Every status in the selected range</div></div>
+        <div className="card kpi blue"><div className="small">Requested Revenue</div><div className="kpi-v">{fmtMoney(sum(o => o.status === 'Pending' || o.status === 'Confirmed'))}</div><div className="small op">Pending and confirmed orders in the selected range</div></div>
       </div>
       <div className="dash-cols"><ProductsPage lang={lang} showToast={showToast} go={go} embedded /></div>
       </>}

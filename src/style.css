@@ -1184,3 +1184,8 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .mat{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border:1px solid #e3e9f2;border-radius:14px;background:#fff}
 .mat small{color:#64748b}.mat-ic{width:36px;height:36px;border-radius:10px;background:#e0f2fe;color:#0a8fd6;display:grid;place-items:center}
 @media(max-width:820px){.partner-grid{grid-template-columns:1fr}.mat-grid{grid-template-columns:1fr 1fr}.partner-earn.kpi-3{grid-template-columns:1fr}.partner-bar{padding:10px 14px}}
+.dash-kpis{grid-template-columns:repeat(4,1fr)!important}
+.dash-kpis .kpi-v{font-size:28px}
+@media(max-width:1080px){.dash-kpis{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.dash-kpis{gap:10px!important}.dash-kpis .kpi{padding:14px!important}.dash-kpis .kpi-v{font-size:20px!important;word-break:break-word}.dash-kpis>:last-child:nth-child(odd){grid-column:1/-1!important}}
+.dash-kpis .k-gold{background:#fffbeb;border-color:#fde68a}.dash-kpis .k-green{background:#f0fdf4;border-color:#bbf7d0}.dash-kpis .k-blue{background:#f0f9ff;border-color:#bae6fd}.dash-kpis .k-orange{background:#fff7ed;border-color:#fed7aa}.dash-kpis .k-purple{background:#faf5ff;border-color:#e9d5ff}.dash-kpis .k-red{background:#fff1f2;border-color:#fecdd3}
