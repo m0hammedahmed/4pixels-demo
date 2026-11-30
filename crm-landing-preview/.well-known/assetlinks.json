@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fourpixels.crm",
+      "sha256_cert_fingerprints": [
+        "B1:7C:37:08:DB:7B:3B:A1:30:02:8E:96:7D:E7:94:08:1E:9D:1D:65:92:7C:1C:8F:A6:EB:21:E2:07:F6:AF:F6",
+        "09:B1:A9:AB:E1:CC:6F:3B:98:F4:41:39:F1:8F:79:3E:DB:65:78:07:A6:1B:69:91:B2:64:20:89:3A:9A:FE:A5"
+      ]
+    }
+  }
+]
