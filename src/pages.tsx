@@ -673,3 +673,43 @@ export function ProductsPage({ lang, showToast, embedded }: P & { embedded?: boo
     </div>
   );
 }
+
+/* ---------------- Affiliates ---------------- */
+type Aff = { id: string; name: string; code: string; clicks: number; conv: number; earned: number; paid: number; status: 'Active' | 'Pending' | 'Paused' };
+const AFFS0: Aff[] = [
+  { id: 'a1', name: 'Nour Hassan', code: 'NOUR10', clicks: 1840, conv: 62, earned: 4650, paid: 3000, status: 'Active' },
+  { id: 'a2', name: 'Karim Adel', code: 'KARIM10', clicks: 1215, conv: 41, earned: 3075, paid: 3075, status: 'Active' },
+  { id: 'a3', name: 'Salma Reda', code: 'SALMA10', clicks: 960, conv: 28, earned: 2100, paid: 1500, status: 'Active' },
+  { id: 'a4', name: 'Omar Fathy', code: 'OMAR10', clicks: 422, conv: 9, earned: 675, paid: 0, status: 'Paused' },
+  { id: 'a5', name: 'Mariam Said', code: 'MARIAM10', clicks: 0, conv: 0, earned: 0, paid: 0, status: 'Pending' },
+];
+export function AffiliatesPage({ lang, showToast }: P) {
+  const wa = typeof localStorage !== 'undefined' && localStorage.getItem('fp-path') === 'wa';
+  const [list, setList] = useState<Aff[]>(AFFS0);
+  const [rate, setRate] = useState(10);
+  const [inv, setInv] = useState(false);
+  const [nm, setNm] = useState('');
+  const sale = tr(lang, wa ? 'Leads' : 'Sales', wa ? 'عملاء محتملين' : 'مبيعات');
+  const act = list.filter(a => a.status === 'Active').length;
+  const clicks = list.reduce((s, a) => s + a.clicks, 0), conv = list.reduce((s, a) => s + a.conv, 0);
+  const owed = list.reduce((s, a) => s + a.earned - a.paid, 0);
+  const chip = (s: Aff['status']) => <span className={`chip ${s === 'Active' ? 'green' : s === 'Pending' ? 'gold' : 'grey'}`}>{tr(lang, s, s === 'Active' ? 'نشط' : s === 'Pending' ? 'قيد المراجعة' : 'موقوف')}</span>;
+  const setSt = (id: string, status: Aff['status'], msg: string) => { setList(list.map(a => a.id === id ? { ...a, status } : a)); showToast(msg); };
+  const pay = (id: string) => { setList(list.map(a => a.id === id ? { ...a, paid: a.earned } : a)); showToast(tr(lang, 'Payout marked as paid (demo)', 'اتسجل الدفع (تجريبي)')); };
+  const add = () => { if (!nm.trim()) return; const code = nm.trim().split(' ')[0].toUpperCase().slice(0, 8) + rate; setList([...list, { id: 'n' + list.length, name: nm.trim(), code, clicks: 0, conv: 0, earned: 0, paid: 0, status: 'Pending' }]); setNm(''); setInv(false); showToast(tr(lang, 'Invite sent (demo)', 'اتبعتت الدعوة (تجريبي)')); };
+  return (
+    <div>
+      <div className="card card-pad aff-intro"><div className="row-between wrap"><div><p className="eyebrow">{tr(lang, 'GROWTH', 'النمو')}</p><h1 className="h1" style={{ margin: '4px 0' }}>{tr(lang, 'Affiliates', 'المسوّقين بالعمولة')}</h1><p className="muted small" style={{ margin: 0 }}>{tr(lang, 'Give marketers a personal link and code. Pay them a commission on every sale they bring. Sample data.', 'اديلهم لينك وكود خاص، وادفعلهم عمولة على كل بيعة يجيبوها. بيانات تجريبية.')}</p></div><button className="btn btn-primary" onClick={() => setInv(true)}>{tr(lang, 'Invite affiliate', 'ادعُ مسوّق')}</button></div></div>
+      <div className="kpi-grid kpi-4" style={{ marginTop: 14 }}>{[[tr(lang, 'Active affiliates', 'مسوّقين نشطين'), String(act)], [tr(lang, 'Link clicks', 'ضغطات اللينك'), clicks.toLocaleString()], [wa ? tr(lang, 'Leads referred', 'عملاء محتملين') : tr(lang, 'Referred orders', 'أوردرات مُحالة'), String(conv)], [tr(lang, 'Commission owed', 'عمولة مستحقة'), `${owed.toLocaleString()} EGP`]].map(([k, v]) => <div className="card kpi" key={k}><div className="small k-t">{k}</div><div className="kpi-v sm">{v}</div></div>)}</div>
+      <div className="card card-pad" style={{ marginTop: 14 }}><div className="row-between wrap"><div><h3 className="h3">{tr(lang, 'Commission rules', 'قواعد العمولة')}</h3><p className="muted small" style={{ margin: 0 }}>{tr(lang, wa ? 'Paid when a referred contact becomes a customer. Cookie lasts 30 days.' : 'Paid on fulfilled orders only, after the return window. Cookie lasts 30 days.', wa ? 'بتتدفع لما العميل المُحال يشتري. الكوكي 30 يوم.' : 'بتتدفع على الأوردرات المتسلمة بس، بعد مدة الاسترجاع. الكوكي 30 يوم.')}</p></div>
+        <div className="seg">{[5, 10, 15].map(r => <button key={r} className={rate === r ? 'on' : ''} onClick={() => { setRate(r); showToast(tr(lang, `Commission set to ${r}% (demo)`, `العمولة ${r}% (تجريبي)`)); }}>{r}%</button>)}</div></div>
+        <div className="box" style={{ marginTop: 12 }}><span>{tr(lang, 'YOUR AFFILIATE SIGN-UP LINK', 'لينك تسجيل المسوّقين')}</span><b>demo-store.com/affiliates/join</b></div></div>
+      <div className="card" style={{ marginTop: 14 }}><div className="table-wrap"><table className="data"><thead><tr><th>{tr(lang, 'Affiliate', 'المسوّق')}</th><th>{tr(lang, 'Code', 'الكود')}</th><th>{tr(lang, 'Clicks', 'ضغطات')}</th><th>{sale}</th><th>{tr(lang, 'Earned', 'المكسب')}</th><th>{tr(lang, 'Owed', 'المستحق')}</th><th>{tr(lang, 'Status', 'الحالة')}</th><th /></tr></thead>
+        <tbody>{list.map(a => <tr key={a.id}><td><b>{a.name}</b></td><td><code>{a.code}</code></td><td>{a.clicks.toLocaleString()}</td><td>{a.conv}</td><td>{a.earned.toLocaleString()} EGP</td><td>{(a.earned - a.paid).toLocaleString()} EGP</td><td>{chip(a.status)}</td>
+          <td style={{ whiteSpace: 'nowrap' }}>{a.status === 'Pending' ? <button className="btn btn-primary btn-sm" onClick={() => setSt(a.id, 'Active', tr(lang, 'Affiliate approved (demo)', 'اتوافق على المسوّق (تجريبي)'))}>{tr(lang, 'Approve', 'موافقة')}</button> : <>
+            {a.earned - a.paid > 0 && <button className="btn btn-ghost btn-sm" onClick={() => pay(a.id)}>{tr(lang, 'Mark paid', 'تم الدفع')}</button>} <button className="btn btn-ghost btn-sm" onClick={() => setSt(a.id, a.status === 'Active' ? 'Paused' : 'Active', tr(lang, 'Status updated (demo)', 'اتحدثت الحالة (تجريبي)'))}>{a.status === 'Active' ? tr(lang, 'Pause', 'إيقاف') : tr(lang, 'Resume', 'تشغيل')}</button></>}</td></tr>)}</tbody></table></div></div>
+      <p className="muted small" style={{ margin: '10px 4px' }}>{tr(lang, 'Payouts are made by Vodafone Cash or InstaPay, then marked paid here. Demo only, nothing is sent.', 'الدفع بفودافون كاش أو إنستاباي وبعدين تعلّمه مدفوع هنا. ديمو بس، مفيش حاجة بتتبعت.')}</p>
+      {inv && <div className="drawer-back" onClick={() => setInv(false)}><div className="modal" onClick={e => e.stopPropagation()}><h3 className="h3">{tr(lang, 'Invite affiliate', 'ادعُ مسوّق')}</h3><div className="field"><label>{tr(lang, 'Name', 'الاسم')}</label><input className="inp" value={nm} onChange={e => setNm(e.target.value)} placeholder={tr(lang, 'e.g. Sara Ali', 'مثال: سارة علي')} /></div><p className="muted small">{tr(lang, `They get a personal link and code at ${rate}% commission.`, `هياخد لينك وكود خاص بعمولة ${rate}%.`)}</p><div className="btn-row" style={{ marginTop: 14 }}><button className="btn btn-ghost" onClick={() => setInv(false)}>{tr(lang, 'Cancel', 'إلغاء')}</button><button className="btn btn-primary" onClick={add}>{tr(lang, 'Send invite', 'ابعت الدعوة')}</button></div></div></div>}
+    </div>
+  );
+}

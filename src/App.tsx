@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './style.css';
-import { DashboardPage, OrdersPage, ChatPage, SalesPage as SalesNew, CustomersPage as CustNew, CartsPage as CartsNew, MarketingPage, SmsPage as SmsNew, OffersPage, RetentionPage as RetNew, LoyaltyPage as LoyNew, PlanPage, SettingsPage as SetNew, ProductsPage } from './pages';
+import { AffiliatesPage, DashboardPage, OrdersPage, ChatPage, SalesPage as SalesNew, CustomersPage as CustNew, CartsPage as CartsNew, MarketingPage, SmsPage as SmsNew, OffersPage, RetentionPage as RetNew, LoyaltyPage as LoyNew, PlanPage, SettingsPage as SetNew, ProductsPage } from './pages';
 import { PublicSite } from './public';
 import { startArabic } from './ar';
 import { ORDERS as DORD } from './demoData';
@@ -80,7 +80,7 @@ export default function App() {
   const PUB = ['home', 'about', 'features', 'pricing', 'projects', 'contact', 'case'];
   const [connected, setConnected] = useState(initial !== 'home' && !PUB.includes(initial) && initial !== 'login' && initial !== 'connect');
   useEffect(() => startArabic(lang === 'ar'), [lang]);
-  useEffect(() => { const names: Record<string, string> = { home: 'Home', about: 'About', features: 'Features', pricing: 'Pricing', projects: 'Projects', contact: 'Contact', login: 'Sign in', connect: 'Connect your store', dashboard: 'Dashboard', overview: 'Dashboard', orders: 'Orders', chats: 'Chat', sales: 'Shopify Sales', customers: 'Customers', products: 'Products report', carts: 'Abandoned Carts', templates: 'Marketing', sms: 'SMS', automations: 'Smart Offers', retention: 'Retention', loyalty: 'Loyalty & Rewards', billing: 'Plan & Billing', settings: 'Settings' }; document.title = (names[page] || 'Page not found') + ' | 4Pixels'; }, [page]);
+  useEffect(() => { const names: Record<string, string> = { home: 'Home', about: 'About', features: 'Features', pricing: 'Pricing', projects: 'Projects', contact: 'Contact', login: 'Sign in', connect: 'Connect your store', dashboard: 'Dashboard', overview: 'Dashboard', orders: 'Orders', chats: 'Chat', sales: 'Shopify Sales', customers: 'Customers', products: 'Products report', carts: 'Abandoned Carts', templates: 'Marketing', sms: 'SMS', automations: 'Smart Offers', retention: 'Retention', loyalty: 'Loyalty & Rewards', billing: 'Plan & Billing', affiliates: 'Affiliates', settings: 'Settings' }; document.title = (names[page] || 'Page not found') + ' | 4Pixels'; }, [page]);
   const go = (p: string) => {
     if (p === 'dashboard' && !connected) p = 'connect';
     if (p === 'landing') p = 'home';
@@ -229,6 +229,7 @@ function Shell(props: {
     { g: 'growth', items: [
       { k: 'marketing', page: 'templates', icon: 'templates' },
       { k: 'sms', page: 'sms', icon: 'sms' },
+      { k: 'affiliates', page: 'affiliates', icon: 'auto' },
     ] },
     { g: 'account', items: [
       { k: 'billing', page: 'billing', icon: 'profit' },
@@ -238,7 +239,7 @@ function Shell(props: {
   const pageKey = page === 'dashboard' ? 'overview' : (isWa && ['orders', 'sales', 'carts'].includes(page)) ? 'overview' : page;
   const [loading, setLoading] = useState(true);
   useEffect(() => { setLoading(true); const id = window.setTimeout(() => setLoading(false), 260); return () => window.clearTimeout(id); }, [pageKey]);
-  const KNOWN = ['overview', 'orders', 'chats', 'sales', 'customers', 'carts', 'templates', 'sms', 'automations', 'retention', 'loyalty', 'billing', 'settings', 'delivery', 'products'];
+  const KNOWN = ['overview', 'orders', 'chats', 'sales', 'customers', 'carts', 'templates', 'sms', 'automations', 'retention', 'loyalty', 'billing', 'settings', 'delivery', 'products', 'affiliates'];
 
   return (
     <div className="shell">
@@ -332,6 +333,7 @@ function Shell(props: {
           {!loading && pageKey === 'customers' && <CustNew lang={lang} showToast={showToast} go={go} />}
           {!loading && pageKey === 'carts' && <CartsNew lang={lang} showToast={showToast} go={go} />}
           {!loading && pageKey === 'templates' && <MarketingPage lang={lang} showToast={showToast} go={go} />}
+          {!loading && pageKey === 'affiliates' && <AffiliatesPage lang={lang} showToast={showToast} go={go} />}
           {!loading && pageKey === 'sms' && <SmsNew lang={lang} showToast={showToast} go={go} />}
           {!loading && pageKey === 'automations' && <OffersPage lang={lang} showToast={showToast} go={go} />}
           {!loading && pageKey === 'retention' && <RetNew lang={lang} showToast={showToast} go={go} />}

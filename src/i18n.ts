@@ -12,6 +12,7 @@ export const STR: Record<string, { en: string; ar: string }> = {
   'nav.retention': { en: 'Retention', ar: 'الاحتفاظ' },
   'nav.delivery': { en: 'Delivery', ar: 'التوصيل' },
   'nav.settings': { en: 'Settings', ar: 'الإعدادات' },
+  'nav.affiliates': { en: 'Affiliates', ar: 'المسوّقين بالعمولة' },
   'nav.chat': { en: 'Chat', ar: 'المحادثات' },
   'nav.dashboard': { en: 'Dashboard', ar: 'لوحة التحكم' },
   'nav.sales': { en: 'Shopify Sales', ar: 'مبيعات Shopify' },
