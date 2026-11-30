@@ -95,8 +95,10 @@ export function DashboardPage({ lang, showToast, go }: P) {
         <div className="row-between"><div style={{ flex: 1 }}><h3 className="h3">Welcome! Get started in 4 steps</h3><p className="muted small" style={{ margin: '2px 0 0' }}>Tap a step to jump straight in. {doneSteps.length} of 4 done.</p><div className="gbar"><i style={{ width: `${doneSteps.length * 25}%` }} /></div></div><button className="btn btn-ghost btn-sm" onClick={dismiss}>Skip, I know my way</button></div>
         <div className="guide-steps">{steps.map(([n, t, d, k]) => <button key={n} className={`guide-step${doneSteps.includes(n) ? ' done' : ''}`} onClick={() => { markStep(n); go(k); }}><span className="gs-n">{doneSteps.includes(n) ? '✓' : n}</span><span className="gs-t"><b>{t}</b><small>{d}</small></span><span className="gs-go">›</span></button>)}</div>
       </div>}
-      <div className="kpi-grid dash-kpis" style={{ marginTop: 20 }}>
-        {kpis.map(([k, v, c]) => <div key={k} className={`card kpi${c ? ' k-' + c : ''}`}><div className="small k-t">{k}</div><div className="kpi-v">{v}</div></div>)}
+      <div className="stat-pills" style={{ marginTop: 20 }}>
+        {kpis.map(([k, v, c]) => <div key={k} className={`stat-pill${c ? ' k-' + c : ''}`}><span className="sp-dot" /><span className="sp-l">{k}</span><b className="sp-n">{v}</b></div>)}
+      </div>
+      <div className="kpi-grid dash-money" style={{ marginTop: 12 }}>
         <div className="card kpi dark"><div className="small">All order value</div><div className="kpi-v">{fmtMoney(sum(() => true))}</div><div className="small op">Every status in the selected range</div></div>
         <div className="card kpi blue"><div className="small">Requested Revenue</div><div className="kpi-v">{fmtMoney(sum(o => o.status === 'Pending' || o.status === 'Confirmed'))}</div><div className="small op">Pending and confirmed orders in the selected range</div></div>
       </div>
