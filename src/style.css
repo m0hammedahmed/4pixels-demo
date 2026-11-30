@@ -1307,3 +1307,18 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .composer input{min-width:0;flex:1 1 0;height:38px}
 .composer .send-pill{height:38px!important;padding:0 14px!important;flex:none}
 }
+/* v50 chat header like real app look */
+.thread-head{flex-wrap:wrap!important;row-gap:8px;align-items:center}
+.thread-head .ch-who{flex:1 1 220px!important;min-width:0}
+.thread-head .ch-who b{display:block;font-size:15px}
+.ch-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:3px}
+.ch-bosta{font-size:11.5px;padding:2px 9px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;border-radius:8px}
+.ch-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ch-star{width:34px;height:34px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#64748b;font-size:17px;line-height:1;cursor:pointer}
+.ch-star:hover{background:#fffbeb;color:#d97706;border-color:#fde68a}
+.ch-btn{border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid}
+.ch-blue{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.ch-red{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.ch-btn:hover{filter:brightness(.97)}
+.thread-head .btn.btn-ghost{background:#fff;border:1px solid #e2e8f0;border-radius:10px;font-weight:600}
+@media(max-width:760px){.ch-actions{order:7;flex-basis:100%}.thread-head .assign{flex:1 1 40%!important}}
