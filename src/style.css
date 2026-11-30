@@ -1322,3 +1322,13 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .ch-btn:hover{filter:brightness(.97)}
 .thread-head .btn.btn-ghost{background:#fff;border:1px solid #e2e8f0;border-radius:10px;font-weight:600}
 @media(max-width:760px){.ch-actions{order:7;flex-basis:100%}.thread-head .assign{flex:1 1 40%!important}}
+@media(min-width:761px){
+.thread-head{flex-wrap:nowrap!important;gap:8px!important;padding:12px 14px!important}
+.thread-head .ch-who{flex:1 1 0!important;min-width:0}
+.ch-sub{flex-wrap:nowrap;white-space:nowrap}
+.ch-sub .ch-last{overflow:hidden;text-overflow:ellipsis}
+.ch-actions{flex-wrap:nowrap;gap:5px;flex:none}
+.ch-btn{padding:6px 9px;font-size:12px;white-space:nowrap}
+.thread-head .assign{width:104px!important;flex:none!important;padding:0 6px;font-size:12.5px}
+.thread-head .btn{white-space:nowrap;flex:none;padding:0 10px}
+}
