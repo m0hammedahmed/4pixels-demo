@@ -1189,3 +1189,6 @@ table.data tbody tr:hover { background: #f1f5f9; }
 @media(max-width:1080px){.dash-kpis{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:560px){.dash-kpis{gap:10px!important}.dash-kpis .kpi{padding:14px!important}.dash-kpis .kpi-v{font-size:20px!important;word-break:break-word}.dash-kpis>:last-child:nth-child(odd){grid-column:1/-1!important}}
 .dash-kpis .k-gold{background:#fffbeb;border-color:#fde68a}.dash-kpis .k-green{background:#f0fdf4;border-color:#bbf7d0}.dash-kpis .k-blue{background:#f0f9ff;border-color:#bae6fd}.dash-kpis .k-orange{background:#fff7ed;border-color:#fed7aa}.dash-kpis .k-purple{background:#faf5ff;border-color:#e9d5ff}.dash-kpis .k-red{background:#fff1f2;border-color:#fecdd3}
+.main,.content{min-width:0;max-width:100%}
+.kpi-grid>*,.chat-wrap>*,.dash-cols>*,.set-cols>*,.plan-grid>*{min-width:0}
+@media(max-width:700px){.content{overflow-x:clip}.chat-wrap{max-width:100%}.kpi .kpi-v{overflow-wrap:anywhere}}
