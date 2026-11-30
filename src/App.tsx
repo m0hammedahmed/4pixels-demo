@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './style.css';
-import { AffiliatesPage, DashboardPage, OrdersPage, ChatPage, SalesPage as SalesNew, CustomersPage as CustNew, CartsPage as CartsNew, MarketingPage, SmsPage as SmsNew, OffersPage, RetentionPage as RetNew, LoyaltyPage as LoyNew, PlanPage, SettingsPage as SetNew, ProductsPage } from './pages';
+import { PartnerPortal, AffiliatesPage, DashboardPage, OrdersPage, ChatPage, SalesPage as SalesNew, CustomersPage as CustNew, CartsPage as CartsNew, MarketingPage, SmsPage as SmsNew, OffersPage, RetentionPage as RetNew, LoyaltyPage as LoyNew, PlanPage, SettingsPage as SetNew, ProductsPage } from './pages';
 import { PublicSite } from './public';
 import { startArabic } from './ar';
 import { ORDERS as DORD } from './demoData';
@@ -93,6 +93,8 @@ export default function App() {
     <div dir={dir} className={dir === 'rtl' ? 'rtl-root' : ''}>
       {PUB.includes(page) ? (
         <PublicSite lang={lang} setLang={setLang} go={go} page={page} />
+      ) : page === 'partner' ? (
+        <PartnerPortal lang={lang} setLang={setLang} go={go} showToast={showToast} />
       ) : page === 'login' ? (
         <AuthPage mode="login" lang={lang} setLang={setLang} go={go} onDone={(signup) => go(connected && !signup ? 'dashboard' : 'connect')} />
       ) : page === 'connect' ? (

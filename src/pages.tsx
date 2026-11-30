@@ -683,7 +683,7 @@ const AFFS0: Aff[] = [
   { id: 'a4', name: 'Omar Fathy', code: 'OMAR10', clicks: 422, conv: 9, earned: 675, paid: 0, status: 'Paused' },
   { id: 'a5', name: 'Mariam Said', code: 'MARIAM10', clicks: 0, conv: 0, earned: 0, paid: 0, status: 'Pending' },
 ];
-export function AffiliatesPage({ lang, showToast }: P) {
+export function AffiliatesPage({ lang, showToast, go }: P) {
   const wa = typeof localStorage !== 'undefined' && localStorage.getItem('fp-path') === 'wa';
   const [list, setList] = useState<Aff[]>(AFFS0);
   const [rate, setRate] = useState(10);
@@ -699,7 +699,7 @@ export function AffiliatesPage({ lang, showToast }: P) {
   const add = () => { if (!nm.trim()) return; const code = nm.trim().split(' ')[0].toUpperCase().slice(0, 8) + rate; setList([...list, { id: 'n' + list.length, name: nm.trim(), code, clicks: 0, conv: 0, earned: 0, paid: 0, status: 'Pending' }]); setNm(''); setInv(false); showToast(tr(lang, 'Invite sent (demo)', 'اتبعتت الدعوة (تجريبي)')); };
   return (
     <div>
-      <div className="card card-pad aff-intro"><div className="row-between wrap"><div><p className="eyebrow">{tr(lang, 'GROWTH', 'النمو')}</p><h1 className="h1" style={{ margin: '4px 0' }}>{tr(lang, 'Affiliates', 'المسوّقين بالعمولة')}</h1><p className="muted small" style={{ margin: 0 }}>{tr(lang, 'Give marketers a personal link and code. Pay them a commission on every sale they bring. Sample data.', 'اديلهم لينك وكود خاص، وادفعلهم عمولة على كل بيعة يجيبوها. بيانات تجريبية.')}</p></div><button className="btn btn-primary" onClick={() => setInv(true)}>{tr(lang, 'Invite affiliate', 'ادعُ مسوّق')}</button></div></div>
+      <div className="card card-pad aff-intro"><div className="row-between wrap"><div><p className="eyebrow">{tr(lang, 'GROWTH', 'النمو')}</p><h1 className="h1" style={{ margin: '4px 0' }}>{tr(lang, 'Affiliates', 'المسوّقين بالعمولة')}</h1><p className="muted small" style={{ margin: 0 }}>{tr(lang, 'Give marketers a personal link and code. Pay them a commission on every sale they bring. Sample data.', 'اديلهم لينك وكود خاص، وادفعلهم عمولة على كل بيعة يجيبوها. بيانات تجريبية.')}</p></div><div className="btn-row"><button className="btn btn-ghost" onClick={() => go('partner')}>{tr(lang, 'Preview affiliate view', 'شوف صفحة المسوّق')}</button><button className="btn btn-primary" onClick={() => setInv(true)}>{tr(lang, 'Invite affiliate', 'ادعُ مسوّق')}</button></div></div></div>
       <div className="kpi-grid kpi-4" style={{ marginTop: 14 }}>{[[tr(lang, 'Active affiliates', 'مسوّقين نشطين'), String(act)], [tr(lang, 'Link clicks', 'ضغطات اللينك'), clicks.toLocaleString()], [wa ? tr(lang, 'Leads referred', 'عملاء محتملين') : tr(lang, 'Referred orders', 'أوردرات مُحالة'), String(conv)], [tr(lang, 'Commission owed', 'عمولة مستحقة'), `${owed.toLocaleString()} EGP`]].map(([k, v]) => <div className="card kpi" key={k}><div className="small k-t">{k}</div><div className="kpi-v sm">{v}</div></div>)}</div>
       <div className="card card-pad" style={{ marginTop: 14 }}><div className="row-between wrap"><div><h3 className="h3">{tr(lang, 'Commission rules', 'قواعد العمولة')}</h3><p className="muted small" style={{ margin: 0 }}>{tr(lang, wa ? 'Paid when a referred contact becomes a customer. Cookie lasts 30 days.' : 'Paid on fulfilled orders only, after the return window. Cookie lasts 30 days.', wa ? 'بتتدفع لما العميل المُحال يشتري. الكوكي 30 يوم.' : 'بتتدفع على الأوردرات المتسلمة بس، بعد مدة الاسترجاع. الكوكي 30 يوم.')}</p></div>
         <div className="seg">{[5, 10, 15].map(r => <button key={r} className={rate === r ? 'on' : ''} onClick={() => { setRate(r); showToast(tr(lang, `Commission set to ${r}% (demo)`, `العمولة ${r}% (تجريبي)`)); }}>{r}%</button>)}</div></div>
@@ -710,6 +710,50 @@ export function AffiliatesPage({ lang, showToast }: P) {
             {a.earned - a.paid > 0 && <button className="btn btn-ghost btn-sm" onClick={() => pay(a.id)}>{tr(lang, 'Mark paid', 'تم الدفع')}</button>} <button className="btn btn-ghost btn-sm" onClick={() => setSt(a.id, a.status === 'Active' ? 'Paused' : 'Active', tr(lang, 'Status updated (demo)', 'اتحدثت الحالة (تجريبي)'))}>{a.status === 'Active' ? tr(lang, 'Pause', 'إيقاف') : tr(lang, 'Resume', 'تشغيل')}</button></>}</td></tr>)}</tbody></table></div></div>
       <p className="muted small" style={{ margin: '10px 4px' }}>{tr(lang, 'Payouts are made by Vodafone Cash or InstaPay, then marked paid here. Demo only, nothing is sent.', 'الدفع بفودافون كاش أو إنستاباي وبعدين تعلّمه مدفوع هنا. ديمو بس، مفيش حاجة بتتبعت.')}</p>
       {inv && <div className="drawer-back" onClick={() => setInv(false)}><div className="modal" onClick={e => e.stopPropagation()}><h3 className="h3">{tr(lang, 'Invite affiliate', 'ادعُ مسوّق')}</h3><div className="field"><label>{tr(lang, 'Name', 'الاسم')}</label><input className="inp" value={nm} onChange={e => setNm(e.target.value)} placeholder={tr(lang, 'e.g. Sara Ali', 'مثال: سارة علي')} /></div><p className="muted small">{tr(lang, `They get a personal link and code at ${rate}% commission.`, `هياخد لينك وكود خاص بعمولة ${rate}%.`)}</p><div className="btn-row" style={{ marginTop: 14 }}><button className="btn btn-ghost" onClick={() => setInv(false)}>{tr(lang, 'Cancel', 'إلغاء')}</button><button className="btn btn-primary" onClick={add}>{tr(lang, 'Send invite', 'ابعت الدعوة')}</button></div></div></div>}
+    </div>
+  );
+}
+
+/* ---------------- Affiliate portal (what the marketer sees) ---------------- */
+export function PartnerPortal({ lang, setLang, go, showToast }: { lang: Lang; setLang: (l: Lang) => void; go: (p: string) => void; showToast: (m: string) => void }) {
+  const wa = typeof localStorage !== 'undefined' && localStorage.getItem('fp-path') === 'wa';
+  const L = (en: string, ar: string) => tr(lang, en, ar);
+  const link = 'demo-store.com/?ref=NOUR10';
+  const copy = (txt: string) => { try { navigator.clipboard?.writeText(txt); } catch { /* ignore */ } showToast(L('Copied', 'اتنسخ')); };
+  const mats: [string, string, string, string][] = [
+    ['Product photo pack', 'حزمة صور المنتجات', '24 photos, white and lifestyle backgrounds', '24 صورة، خلفية بيضاء وصور حياة'],
+    ['Story and Reel templates', 'قوالب ستوري وريلز', '6 editable templates, 9:16', '6 قوالب قابلة للتعديل، 9:16'],
+    ['Banner set', 'مجموعة بانرات', 'Square, wide and story sizes', 'مربع وعريض وستوري'],
+    ['Brand guidelines', 'دليل الهوية', 'Logo, colors and what not to say', 'اللوجو والألوان وإيه الممنوع تقوله'],
+  ];
+  const captions: [string, string][] = [
+    ['New drop is live. Use my code NOUR10 at checkout.', 'الكولكشن الجديد نزل. استخدم كودي NOUR10 عند الدفع.'],
+    ['Free delivery this week. My link: ' + link, 'توصيل مجاني الأسبوع ده. لينكي: ' + link],
+  ];
+  const refs: [string, string, number, number, string][] = wa
+    ? [['Nov 28', 'Lead #L-318', 0, 150, 'Approved'], ['Nov 27', 'Lead #L-311', 0, 150, 'Approved'], ['Nov 25', 'Lead #L-297', 0, 150, 'Pending']]
+    : [['Nov 28', 'Order #D-1042', 1450, 145, 'Approved'], ['Nov 27', 'Order #D-1037', 980, 98, 'Approved'], ['Nov 25', 'Order #D-1021', 2100, 210, 'Pending']];
+  const stat: [string, string][] = [[L('Commission rate', 'نسبة العمولة'), '10%'], [L('Link clicks', 'ضغطات اللينك'), '1,840'], [wa ? L('Leads', 'عملاء محتملين') : L('Sales', 'مبيعات'), '62'], [L('Conversion', 'نسبة التحويل'), '3.4%']];
+  return (
+    <div className="partner">
+      <div className="partner-bar"><div className="brand"><span className="brand-mark">4P</span><span>{L('Partner portal', 'بوابة الشركاء')}<small>DEMO STORE</small></span></div>
+        <div className="partner-r"><button className="btn btn-ghost btn-sm" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}>{lang === 'ar' ? 'English' : 'العربية'}</button><span className="partner-me"><i>N</i>Nour Hassan</span><button className="btn btn-ghost btn-sm" onClick={() => go('affiliates')}>{L('Back to admin', 'رجوع للأدمن')}</button></div></div>
+      <div className="partner-body">
+        <div className="card card-pad"><p className="eyebrow">{L('WELCOME BACK', 'أهلاً بيك')}</p><h1 className="h1" style={{ margin: '4px 0' }}>{L('Hi Nour, here is how you are doing', 'أهلاً نور، ده أداءك')}</h1><p className="muted small" style={{ margin: 0 }}>{L('Sample data. Your link and code track every sale you bring.', 'بيانات تجريبية. اللينك والكود بيتتبعوا كل بيعة بتجيبها.')}</p></div>
+        <div className="kpi-grid kpi-4" style={{ marginTop: 14 }}>{stat.map(([k, v]) => <div className="card kpi" key={k}><div className="small k-t">{k}</div><div className="kpi-v sm">{v}</div></div>)}</div>
+        <div className="kpi-grid kpi-3 partner-earn" style={{ marginTop: 14 }}>{[[L('Total earned', 'إجمالي المكسب'), '4,650 EGP', ''], [L('Paid out', 'اتدفع'), '3,000 EGP', ''], [L('Pending payout', 'مستحق الدفع'), '1,650 EGP', 'hl']].map(([k, v, c]) => <div className={`card kpi ${c}`} key={k}><div className="small k-t">{k}</div><div className="kpi-v">{v}</div></div>)}</div>
+        <div className="partner-grid" style={{ marginTop: 14 }}>
+          <div className="card card-pad"><h3 className="h3">{L('Your link and code', 'اللينك والكود بتوعك')}</h3>
+            <div className="box"><span>{L('PERSONAL LINK', 'لينكك')}</span><b>{link}</b></div><button className="btn btn-primary btn-sm" style={{ margin: '8px 8px 12px 0' }} onClick={() => copy(link)}>{L('Copy link', 'انسخ اللينك')}</button>
+            <div className="box"><span>{L('DISCOUNT CODE', 'كود الخصم')}</span><b>NOUR10</b></div><button className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => copy('NOUR10')}>{L('Copy code', 'انسخ الكود')}</button>
+            <p className="muted small" style={{ marginBottom: 0 }}>{L('Customers who use your link or code within 30 days count as yours.', 'أي عميل يستخدم لينكك أو كودك خلال 30 يوم بيتحسب ليك.')}</p></div>
+          <div className="card card-pad"><h3 className="h3">{L('Ready-made captions', 'كابشنز جاهزة')}</h3>{captions.map(([e, a]) => <div className="cap" key={e}><p style={{ margin: '0 0 6px' }}>{L(e, a)}</p><button className="btn btn-ghost btn-sm" onClick={() => copy(L(e, a))}>{L('Copy', 'انسخ')}</button></div>)}</div>
+        </div>
+        <div className="card card-pad" style={{ marginTop: 14 }}><div className="row-between wrap"><h3 className="h3">{L('Marketing materials from the store', 'مواد تسويقية من المتجر')}</h3><span className="muted small">{L('Added by the store owner', 'من صاحب المتجر')}</span></div>
+          <div className="mat-grid">{mats.map(m => <div className="mat" key={m[0]}><span className="mat-ic"><I n="inbox" size={18} /></span><b>{L(m[0], m[1])}</b><small>{L(m[2], m[3])}</small><button className="btn btn-ghost btn-sm" onClick={() => showToast(L('Download started (demo, no real file)', 'بدأ التحميل (تجريبي، مفيش ملف حقيقي)'))}>{L('Download', 'تحميل')}</button></div>)}</div></div>
+        <div className="card" style={{ marginTop: 14 }}><div className="card-pad" style={{ paddingBottom: 0 }}><h3 className="h3">{L('Recent referrals', 'آخر الإحالات')}</h3></div><div className="table-wrap"><table className="data"><thead><tr><th>{L('Date', 'التاريخ')}</th><th>{L('Reference', 'المرجع')}</th><th>{L('Amount', 'المبلغ')}</th><th>{L('Commission', 'العمولة')}</th><th>{L('Status', 'الحالة')}</th></tr></thead><tbody>{refs.map(r => <tr key={r[1]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2] ? `${r[2].toLocaleString()} EGP` : '-'}</td><td>{r[3]} EGP</td><td><span className={`chip ${r[4] === 'Approved' ? 'green' : 'gold'}`}>{L(r[4], r[4] === 'Approved' ? 'معتمدة' : 'قيد المراجعة')}</span></td></tr>)}</tbody></table></div></div>
+        <p className="muted small" style={{ margin: '10px 4px' }}>{L('Payouts go out by Vodafone Cash or InstaPay once you pass the minimum. Demo only.', 'الدفع بفودافون كاش أو إنستاباي لما توصل للحد الأدنى. ديمو بس.')}</p>
+      </div>
     </div>
   );
 }
