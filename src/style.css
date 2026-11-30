@@ -1386,3 +1386,10 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .pw-chip{font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 9px}
 .pw-chip.b{background:#e0f2fe;color:#0369a1}.pw-chip.g{background:#dcfce7;color:#15803d}.pw-chip.a{background:#fef3c7;color:#b45309}.pw-chip.r{background:#fee2e2;color:#b91c1c}
 .pw-sec{padding-top:56px!important;padding-bottom:56px!important}
+
+.pw-steps{gap:22px!important;position:relative}
+.pw-step{position:relative;padding:20px!important;border-radius:16px!important;text-align:start}
+.pw-step h4{margin:12px 0 4px;font-size:15.5px;color:#0f1e32}
+.pw-step p{margin:0!important;font-size:13.5px!important;line-height:1.5!important;color:#64748b}
+.pw-step:not(:last-child)::after{content:"";position:absolute;top:40px;inset-inline-start:calc(100% + 2px);width:18px;border-top:2px dashed #b9defa}
+@media(max-width:1000px){.pw-step::after{display:none!important}}

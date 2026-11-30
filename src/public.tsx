@@ -85,6 +85,7 @@ const FEAT_VIS: [string, string, string][][] = [
   [['Confirm', 'تأكيد', 'g'], ['Remind', 'تذكير', 'a'], ['Review', 'تقييم', 'b']],
   [['Sales', 'مبيعات', 'b'], ['Delivery', 'تسليم', 'g'], ['Team', 'الفريق', 'a']],
 ];
+const STEP_T = [['Message', 'رسالة'], ['Context', 'السياق'], ['Action', 'الإجراء'], ['Tracking', 'المتابعة']];
 const MORE: [string, string][] = [['Team inbox & notes', 'إنبوكس فريق وملاحظات'], ['Template status', 'حالة التمبليتات'], ['Opt-in & quiet hours', 'موافقات وساعات هدوء'], ['Activity log', 'سجل النشاط'], ['Export anywhere', 'تصدير في كل مكان'], ['Date presets & ranges', 'تواريخ جاهزة ومدى مخصص'], ['Quick search (Ctrl+K)', 'بحث سريع (Ctrl+K)'], ['Delivery tracking', 'تتبع الشحنات']];
 const REVIEWS: [string, string, string, string][] = [
   ['Sara Mahmoud', 'Instead of orders getting lost between WhatsApp and Shopify, everything is clear and we can see exactly who needs a reply.', 'سارة محمود', 'بدل ما الأوردرات تضيع بين واتساب وShopify، كل حاجة واضحة وعارفين مين محتاج رد.'],
@@ -120,8 +121,8 @@ function Home({ lang, go }: { lang: Lang; go: (p: string) => void }) {
         <div className="pw-grid3 pw-feat">{FEATURES.map(([t, d, ic, art, ard], i) => <div className={'pw-card pw-fc t' + i} key={t}><span className="pw-ic"><I n={ic} size={20} /></span><h3>{tr(lang, t, art)}</h3><p>{tr(lang, d, ard)}</p><div className="pw-fv">{FEAT_VIS[i].map(([e, a, k]) => <span key={e} className={'pw-chip ' + k}>{tr(lang, e, a)}</span>)}</div></div>)}</div>
       </section>
       <section className="pw-sec">
-        <div className="pw-sec-head"><Eyebrow>{tr(lang, 'How it works', 'إزاي بيشتغل')}</Eyebrow><h2>{tr(lang, 'Clear from the first message to the final result.', 'واضح من أول رسالة لحد النتيجة.')}</h2></div>
-        <div className="pw-steps">{[['A customer places an order or sends a message.', 'عميل يطلب أوردر أو يبعتلك رسالة.'], ['4Pixels gathers the customer, order and channel context.', '4Pixels يجمع بيانات العميل والأوردر والقناة.'], ['The right automation or team action starts immediately.', 'الأتمتة أو إجراء الفريق المناسب يبدأ فوراً.'], ['Everything is tracked in one clear operating view.', 'وكل حاجة تتتابع في شاشة تشغيل واحدة واضحة.']].map(([s, ars], i) => <div className="pw-step" key={s}><span className="pw-num">{i + 1}</span><p>{tr(lang, s, ars)}</p></div>)}</div>
+        <div className="pw-sec-head"><Eyebrow>{tr(lang, 'How it works', 'إزاي بيشتغل')}</Eyebrow><h2>{tr(lang, 'Clear from first message to result.', 'واضح من أول رسالة لحد النتيجة.')}</h2></div>
+        <div className="pw-steps">{[['A customer places an order or sends a message.', 'عميل يطلب أوردر أو يبعتلك رسالة.'], ['4Pixels gathers the customer, order and channel context.', '4Pixels يجمع بيانات العميل والأوردر والقناة.'], ['The right automation or team action starts immediately.', 'الأتمتة أو إجراء الفريق المناسب يبدأ فوراً.'], ['Everything is tracked in one clear operating view.', 'وكل حاجة تتتابع في شاشة تشغيل واحدة واضحة.']].map(([s, ars], i) => <div className="pw-step" key={s}><span className="pw-num">{i + 1}</span><h4>{tr(lang, STEP_T[i][0], STEP_T[i][1])}</h4><p>{tr(lang, s, ars)}</p></div>)}</div>
       </section>
       <section className="pw-sec pw-alt">
         <div className="pw-sec-head"><Eyebrow>{tr(lang, 'Reviews', 'الآراء')}</Eyebrow><h2>{tr(lang, 'What store teams say', 'فرق المتاجر بتقول إيه')}</h2><p>{tr(lang, 'Sample reviews from demo stores, shown for illustration.', 'آراء تجريبية من متاجر وهمية للعرض فقط.')}</p></div>
