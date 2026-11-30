@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { I } from './App';
 import type { Lang } from './i18n';
 
@@ -115,11 +115,31 @@ function Home({ lang, go }: { lang: Lang; go: (p: string) => void }) {
       </section>
       <section className="pw-sec pw-alt">
         <div className="pw-sec-head"><Eyebrow>{tr(lang, 'Reviews', 'الآراء')}</Eyebrow><h2>{tr(lang, 'What store teams say', 'فرق المتاجر بتقول إيه')}</h2><p>{tr(lang, 'Sample reviews from demo stores, shown for illustration.', 'آراء تجريبية من متاجر وهمية للعرض فقط.')}</p></div>
-        <div className="pw-grid2">{REVIEWS.map(([n, t, arn, art]) => <div className="pw-card pw-rev" key={n}><div className="pw-stars">★★★★★</div><p>“{tr(lang, t, art)}”</p><div className="pw-by"><span className="pw-av">{n[0]}</span><div><b>{tr(lang, n, arn)}</b><small>{tr(lang, 'Demo store', 'متجر تجريبي')}</small></div></div></div>)}</div>
+        <div className="pw-marq"><div className="pw-marq-track">{[...REVIEWS, ...REVIEWS].map(([n, t, arn, art], i) => <div className="pw-card pw-rev" key={i} aria-hidden={i >= REVIEWS.length}><div className="pw-stars">★★★★★</div><p>“{tr(lang, t, art)}”</p><div className="pw-by"><span className="pw-av">{n[0]}</span><div><b>{tr(lang, n, arn)}</b><small>{tr(lang, 'Demo store', 'متجر تجريبي')}</small></div></div></div>)}</div></div>
+        <SampleToasts lang={lang} />
       </section>
       <CTA lang={lang} go={go} />
     </>
   );
+}
+
+const TOASTS: [string, string][] = [
+  ['Sample: a demo store just started a free trial', 'مثال: متجر تجريبي بدأ تجربة مجانية'],
+  ['Sample: "Everything is in one place now."', 'مثال: "كل حاجة بقت في مكان واحد."'],
+  ['Sample: a demo store connected WhatsApp', 'مثال: متجر تجريبي ربط واتساب'],
+  ['Sample: "We see who needs a reply."', 'مثال: "بنشوف مين محتاج رد."'],
+];
+function SampleToasts({ lang }: { lang: Lang }) {
+  const [i, setI] = useState(-1);
+  useEffect(() => {
+    let k = 0; let hide: any;
+    const show = () => { setI(k % TOASTS.length); k++; hide = setTimeout(() => setI(-1), 4500); };
+    const first = setTimeout(show, 5000);
+    const iv = setInterval(show, 11000);
+    return () => { clearTimeout(first); clearTimeout(hide); clearInterval(iv); };
+  }, []);
+  if (i < 0) return null;
+  return <div className="pw-toast" role="status"><span className="pw-toast-dot" />{tr(lang, TOASTS[i][0], TOASTS[i][1])}</div>;
 }
 
 function CTA(_p: { lang: Lang; go: (p: string) => void }) {

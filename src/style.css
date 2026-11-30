@@ -1332,3 +1332,15 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .thread-head .assign{width:104px!important;flex:none!important;padding:0 6px;font-size:12.5px}
 .thread-head .btn{white-space:nowrap;flex:none;padding:0 10px}
 }
+
+.pw-marq{overflow:hidden;margin-top:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);direction:ltr!important}
+.pw-marq-track{display:flex!important;gap:20px!important;width:max-content!important;animation:pwmarq 40s linear infinite}
+.pw-marq:hover .pw-marq-track{animation-play-state:paused}
+.pw-marq .pw-rev{width:360px!important;flex:0 0 auto!important;margin:0!important}
+@keyframes pwmarq{to{transform:translateX(calc(-50% - 10px))}}
+@media(max-width:760px){.pw-marq{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;mask-image:none;-webkit-mask-image:none}.pw-marq-track{animation:none!important;padding:0 16px}.pw-marq .pw-rev{width:82vw!important;scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.pw-marq-track{animation:none!important}.pw-marq{overflow-x:auto!important}}
+.pw-toast{position:fixed;right:22px;bottom:22px;z-index:60;background:#fff;border:1px solid #dbe7f3;border-radius:14px;padding:12px 16px;font-size:13.5px;color:#26384d;box-shadow:0 10px 30px rgba(20,60,110,.14);display:flex;align-items:center;gap:10px;max-width:320px;animation:pwtoast 4.5s ease both}
+.pw-toast-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
+@keyframes pwtoast{0%{opacity:0;transform:translateY(12px)}8%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(8px)}}
+@media(max-width:760px){.pw-toast{right:12px;left:12px;bottom:14px;max-width:none}}
