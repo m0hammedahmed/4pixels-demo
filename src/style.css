@@ -1192,3 +1192,5 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .main,.content{min-width:0;max-width:100%}
 .kpi-grid>*,.chat-wrap>*,.dash-cols>*,.set-cols>*,.plan-grid>*{min-width:0}
 @media(max-width:700px){.content{overflow-x:clip}.chat-wrap{max-width:100%}.kpi .kpi-v{overflow-wrap:anywhere}}
+.dash-bar .chips{scrollbar-width:none;-ms-overflow-style:none}.dash-bar .chips::-webkit-scrollbar{display:none}
+.dash-kpis .kpi{min-height:0}
