@@ -212,12 +212,19 @@ function Shell(props: {
   const [pq, setPq] = useState('');
   useEffect(() => { const h = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPal(p => !p); setPq(''); } else if (e.key === 'Escape') setPal(false); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, []);
   const { t, lang, setLang, page, go, menuOpen, setMenuOpen, notifs, setNotifs, notifOpen, setNotifOpen, showToast } = props;
+  const isWa = (() => { try { return localStorage.getItem('fp-path') === 'wa'; } catch { return false; } })();
   const GROUPS: { g: string; items: { k: string; page: string; icon: string; badge?: string }[] }[] = [
-    { g: 'workspace', items: [
+    { g: 'workspace', items: isWa ? [
       { k: 'chat', page: 'chats', icon: 'chats', badge: '3' },
       { k: 'dashboard', page: 'overview', icon: 'overview' },
+      { k: 'customers', page: 'customers', icon: 'inbox' },
+    ] : [
+      { k: 'chat', page: 'chats', icon: 'chats', badge: '3' },
+      { k: 'dashboard', page: 'overview', icon: 'overview' },
+      { k: 'sales', page: 'sales', icon: 'shopify', badge: 'EXACT' },
       { k: 'orders', page: 'orders', icon: 'orders' },
       { k: 'customers', page: 'customers', icon: 'inbox' },
+      { k: 'carts', page: 'carts', icon: 'cart' },
     ] },
     { g: 'growth', items: [
       { k: 'marketing', page: 'templates', icon: 'templates' },
@@ -228,7 +235,7 @@ function Shell(props: {
       { k: 'settings', page: 'settings', icon: 'settings' },
     ] },
   ];
-  const pageKey = page === 'dashboard' ? 'overview' : page;
+  const pageKey = page === 'dashboard' ? 'overview' : (isWa && ['orders', 'sales', 'carts'].includes(page)) ? 'overview' : page;
   const [loading, setLoading] = useState(true);
   useEffect(() => { setLoading(true); const id = window.setTimeout(() => setLoading(false), 260); return () => window.clearTimeout(id); }, [pageKey]);
   const KNOWN = ['overview', 'orders', 'chats', 'sales', 'customers', 'carts', 'templates', 'sms', 'automations', 'retention', 'loyalty', 'billing', 'settings', 'delivery', 'products'];
