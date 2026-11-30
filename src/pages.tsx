@@ -158,7 +158,7 @@ export function OrdersPage({ lang, showToast, go }: P) {
         </div>
       )}
       <div className="tabs-scroll">
-        {['All', ...tabs].map(s => <button key={s} className={`tab${tab === s ? ' on' : ''}`} onClick={() => setTab(s)}>{statusLabel(s)} <small>{countIn(s)}</small></button>)}
+        {['All', ...tabs].map(s => <button key={s} className={`tab${s === 'Fulfilled' ? ' t-blue' : (s === 'Return' || s === 'Partial Return') ? ' t-orange' : STATUS_COLOR[s] ? ' t-' + STATUS_COLOR[s] : ''}${tab === s ? ' on' : ''}`} onClick={() => setTab(s)}>{statusLabel(s)} <small>{countIn(s)}</small></button>)}
       </div>
       <div className="bulk-line">
         <span className="muted small">{Math.min(shown, list.length)} of {list.length} orders{sel.length ? ` · ${sel.length} selected` : ''}</span>

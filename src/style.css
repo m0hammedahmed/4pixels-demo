@@ -1234,3 +1234,17 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .tabs-scroll{flex-wrap:wrap!important;overflow:visible!important}
 .tabs-scroll .tab{padding:6px 14px!important;font-size:13.5px!important}
 @media(max-width:700px){.stat-pill{padding:6px 12px;font-size:13px;gap:6px}.dash-money{grid-template-columns:1fr!important;gap:10px!important}.dash-money .kpi-v{font-size:22px!important}}
+/* v46 squarer tinted chips */
+.stat-pill,.tabs-scroll .tab{border-radius:10px!important}
+.stat-pill{background:#f1f5f9;border-color:#e2e8f0}
+.stat-pill.k-gold,.tab.t-gold{background:#fffbeb!important;border-color:#fde68a!important}
+.stat-pill.k-green,.tab.t-green{background:#f0fdf4!important;border-color:#bbf7d0!important}
+.stat-pill.k-blue,.tab.t-blue{background:#f0f9ff!important;border-color:#bae6fd!important}
+.stat-pill.k-orange,.tab.t-orange{background:#fff7ed!important;border-color:#fed7aa!important}
+.stat-pill.k-purple,.tab.t-purple{background:#f5f3ff!important;border-color:#ddd6fe!important}
+.stat-pill.k-red,.tab.t-red{background:#fff1f2!important;border-color:#fecdd3!important}
+.tabs-scroll .tab:not(.on){background:#f1f5f9;border-color:#e2e8f0}
+.tab.t-gold small{color:#b45309}.tab.t-green small{color:#15803d}.tab.t-blue small{color:#0369a1}.tab.t-orange small{color:#c2410c}.tab.t-purple small{color:#7c3aed}.tab.t-red small{color:#be123c}
+.tab.t-gold{color:#92400e}.tab.t-green{color:#166534}.tab.t-blue{color:#075985}.tab.t-orange{color:#9a3412}.tab.t-purple{color:#5b21b6}.tab.t-red{color:#9f1239}
+.tabs-scroll .tab.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 3px rgba(2,132,199,.15)}
+.tabs-scroll .tab.on small{color:#fff!important;opacity:.85}
