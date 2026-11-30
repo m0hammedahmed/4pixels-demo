@@ -1283,3 +1283,19 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .cf-row .pill{padding:4px 8px!important;font-size:12px!important}
 .conv-head{padding:14px 12px 10px}
 .conv.is-unread.on{background:#eef7fd!important;border-color:#7dd3fc!important}
+/* v49 cute composer */
+.thread-col .quick-row{margin:0 14px;padding:8px 12px;background:#fff;border:1px solid #e6ebf3;border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.quick-chip{border-radius:10px!important;padding:5px 12px!important;font-size:12.5px!important}
+.quick-chip:nth-of-type(1){background:#f0f9ff;border-color:#bae6fd;color:#075985}
+.quick-chip:nth-of-type(2){background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.quick-chip:nth-of-type(3){background:#fffbeb;border-color:#fde68a;color:#92400e}
+.quick-chip:hover{filter:brightness(.97);transform:translateY(-1px)}
+.thread-col .composer{gap:8px;padding:12px 14px 16px!important;border-top:0!important;align-items:center}
+.composer .comp-ic{width:40px;height:40px;border-radius:12px;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;display:grid;place-items:center}
+.composer .comp-ic:hover{background:#e0f2fe;color:#0284c7;border-color:#bae6fd}
+.composer input{height:42px;border-radius:12px!important;background:#f8fafc!important;border:1px solid #e2e8f0!important;padding:0 14px}
+.composer input:focus{border-color:#7dd3fc!important;box-shadow:0 0 0 3px rgba(14,165,233,.12);background:#fff!important}
+.composer .send-btn{width:auto!important;height:42px!important;border-radius:12px!important;padding:0 20px!important;font-weight:700;box-shadow:0 4px 10px rgba(2,132,199,.22)}
+.thread-col{margin-bottom:6px}
+.composer .comp-ic.emoji{background:#fef9c3;border-color:#fde68a}
+.composer .send-pill{height:42px!important;border-radius:12px!important;padding:0 22px!important;font-weight:700;box-shadow:0 4px 10px rgba(2,132,199,.22)}
