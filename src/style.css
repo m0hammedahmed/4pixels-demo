@@ -1466,3 +1466,11 @@ table.data tbody tr:hover { background: #f1f5f9; }
 @media(max-width:1000px){.ad-tiles,.ad-tiles.four{grid-template-columns:repeat(2,1fr)}.ad-tiles.six,.ad-tiles.five{grid-template-columns:repeat(2,1fr)}.ad-sms,.ad-plans{grid-template-columns:repeat(2,1fr)}.ad-grid2{grid-template-columns:1fr}.ad-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.ad-side{position:fixed;inset-block:0;inset-inline-start:0;z-index:60;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}[dir=rtl] .ad-side{transform:translateX(105%)}.ad-side.open{transform:none!important}.ad-burger{display:grid;place-items:center}.ad-body{padding:14px 14px 32px}.ad-top{padding:10px 14px}.ad-hero h1{font-size:22px}.ad-hero{padding:18px}}
 @media(max-width:520px){.ad-tiles,.ad-tiles.six,.ad-tiles.five,.ad-tiles.four{grid-template-columns:1fr 1fr}.ad-tile b{font-size:21px}.ad-filters{grid-template-columns:1fr}.ad-sms,.ad-plans,.ad-steps{grid-template-columns:1fr}}
+@media(max-width:700px){
+.ad-tablewrap{background:transparent;border:0;overflow:visible}
+.ad-table,.ad-table tbody,.ad-table tr,.ad-table td{display:block;min-width:0!important;width:100%;box-sizing:border-box}
+.ad-table thead{display:none}
+.ad-table tr{background:#fff;border:1px solid #e3ebf3;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.ad-table td{border:0!important;padding:5px 0!important}
+.ad-acts{max-width:none!important}
+}
