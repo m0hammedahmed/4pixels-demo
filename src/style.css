@@ -1194,3 +1194,18 @@ table.data tbody tr:hover { background: #f1f5f9; }
 @media(max-width:700px){.content{overflow-x:clip}.chat-wrap{max-width:100%}.kpi .kpi-v{overflow-wrap:anywhere}}
 .dash-bar .chips{scrollbar-width:none;-ms-overflow-style:none}.dash-bar .chips::-webkit-scrollbar{display:none}
 .dash-kpis .kpi{min-height:0}
+/* v43 calm status cards, no gaps */
+.topbar .searchbox{flex:1 1 auto!important;max-width:none!important;min-width:0}
+.topbar .trial-pill,.topbar .trial-btn{flex:none}
+.dash-kpis{grid-template-columns:repeat(3,1fr)!important}
+.dash-kpis .card.kpi{background:#fff!important;border-color:#e6ebf3!important}
+.dash-kpis .card.kpi.dark{background:#16203a!important;border-color:#16203a!important}
+.dash-kpis .card.kpi.blue{background:linear-gradient(135deg,#0a84c6,#0ea5e9)!important;border-color:transparent!important}
+.dash-kpis .kpi:not(.dark):not(.blue) .k-t{display:flex;align-items:center;gap:8px;color:#475569!important}
+.dash-kpis .kpi:not(.dark):not(.blue) .k-t::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.dash-kpis .k-gold .k-t::before,.dash-kpis .k-gold .kpi-v{color:#b45309}.dash-kpis .k-gold .k-t::before{background:#d97706}
+.dash-kpis .k-green .k-t::before{background:#16a34a}.dash-kpis .k-blue .k-t::before{background:#0284c7}.dash-kpis .k-orange .k-t::before{background:#ea580c}.dash-kpis .k-purple .k-t::before{background:#8b5cf6}.dash-kpis .k-red .k-t::before{background:#e11d48}
+.dash-kpis>.kpi:first-child .k-t::before{background:#64748b}
+.dash-kpis .kpi{display:flex;flex-direction:column;justify-content:center;min-height:96px}
+@media(max-width:1080px){.dash-kpis{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:700px){.dash-kpis{grid-template-columns:repeat(2,1fr)!important}.dash-kpis .kpi{min-height:82px}.dash-kpis>:last-child:nth-child(odd){grid-column:1/-1!important}}
