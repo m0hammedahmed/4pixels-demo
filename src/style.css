@@ -1393,3 +1393,21 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .pw-step p{margin:0!important;font-size:13.5px!important;line-height:1.5!important;color:#64748b}
 .pw-step:not(:last-child)::after{content:"";position:absolute;top:40px;inset-inline-start:calc(100% + 2px);width:18px;border-top:2px dashed #b9defa}
 @media(max-width:1000px){.pw-step::after{display:none!important}}
+
+.pw-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;background:linear-gradient(135deg,#f0f8ff,#e6f3fd);border:1px solid #d6e8f6;border-radius:24px;padding:34px 26px 28px}
+.pw-flow::before{content:"";position:absolute;top:61px;inset-inline:calc(26px + 12.5%);height:3px;border-radius:3px;background:linear-gradient(90deg,#7dd3fc,#0284c7);opacity:.55}
+.pw-fstep{position:relative;text-align:center;padding:0 12px}
+.pw-fnode{width:54px;height:54px;border-radius:18px;margin:0 auto 16px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 8px 18px rgba(2,132,199,.28);outline:6px solid #eaf5fd}
+.pw-fnode em{position:absolute;top:-8px;inset-inline-end:-8px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0284c7;font:700 11.5px/22px inherit;font-style:normal;font-family:inherit;box-shadow:0 2px 6px rgba(20,60,110,.18)}
+.pw-fbody h4{margin:0 0 5px;font-size:16px;color:#0f1e32}
+.pw-fbody p{margin:0 auto;font-size:13.5px;line-height:1.5;color:#5b7088;max-width:220px}
+.pw-fmini{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pw-mb{background:#fff;border:1px solid #d6e8f6;border-radius:12px 12px 12px 4px;padding:6px 11px;font-size:12px;color:#26384d}
+@media(max-width:900px){
+.pw-flow{grid-template-columns:1fr;padding:24px 18px;gap:22px}
+.pw-flow::before{top:50px;bottom:50px;inset-inline-start:45px;inset-inline-end:auto;width:3px;height:auto;background:linear-gradient(180deg,#7dd3fc,#0284c7)}
+.pw-fstep{display:flex;gap:16px;text-align:start;padding:0}
+.pw-fnode{margin:0;flex:none}
+.pw-fbody p{margin:0;max-width:none}
+.pw-fmini{justify-content:flex-start}
+}
