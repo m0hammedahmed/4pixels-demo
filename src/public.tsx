@@ -77,6 +77,14 @@ const FEATURES: [string, string, string, string, string][] = [
   ['Automation', 'Trigger confirmations, reminders, review requests, and post-purchase follow-up.', 'auto', 'الأتمتة', 'شغّل تأكيدات وتذكيرات وطلبات تقييم ومتابعة بعد الشراء.'],
   ['Clear analytics', 'See sales, confirmation, delivery, returns, campaigns, and team activity.', 'profit', 'تحليلات واضحة', 'شوف المبيعات والتأكيد والتسليم والمرتجعات والحملات ونشاط الفريق.'],
 ];
+const FEAT_VIS: [string, string, string][][] = [
+  [['Chat', 'محادثة', 'b'], ['Orders', 'أوردرات', 'g'], ['Tags', 'تاجات', 'a']],
+  [['Confirmed', 'مؤكد', 'g'], ['Shipped', 'اتشحن', 'b'], ['Returned', 'مرتجع', 'r']],
+  [['After 1h', 'بعد ساعة', 'b'], ['After 24h', 'بعد 24 ساعة', 'a'], ['Checkout link', 'لينك الشراء', 'g']],
+  [['Reason', 'السبب', 'a'], ['Status', 'الحالة', 'b'], ['Notes', 'ملاحظات', 'g']],
+  [['Confirm', 'تأكيد', 'g'], ['Remind', 'تذكير', 'a'], ['Review', 'تقييم', 'b']],
+  [['Sales', 'مبيعات', 'b'], ['Delivery', 'تسليم', 'g'], ['Team', 'الفريق', 'a']],
+];
 const MORE: [string, string][] = [['Team inbox & notes', 'إنبوكس فريق وملاحظات'], ['Template status', 'حالة التمبليتات'], ['Opt-in & quiet hours', 'موافقات وساعات هدوء'], ['Activity log', 'سجل النشاط'], ['Export anywhere', 'تصدير في كل مكان'], ['Date presets & ranges', 'تواريخ جاهزة ومدى مخصص'], ['Quick search (Ctrl+K)', 'بحث سريع (Ctrl+K)'], ['Delivery tracking', 'تتبع الشحنات']];
 const REVIEWS: [string, string, string, string][] = [
   ['Sara Mahmoud', 'Instead of orders getting lost between WhatsApp and Shopify, everything is clear and we can see exactly who needs a reply.', 'سارة محمود', 'بدل ما الأوردرات تضيع بين واتساب وShopify، كل حاجة واضحة وعارفين مين محتاج رد.'],
@@ -86,6 +94,7 @@ const REVIEWS: [string, string, string, string][] = [
 ];
 
 function Home({ lang, go }: { lang: Lang; go: (p: string) => void }) {
+  const [caseBrand, setCase] = useState('');
   return (
     <>
       <section className="pw-hero">
@@ -100,14 +109,15 @@ function Home({ lang, go }: { lang: Lang; go: (p: string) => void }) {
           <div className="pw-mockwrap"><AppMock lang={lang} /><div className="pw-float f1"><span className="pw-fdot" /><div><b>{tr(lang, 'New order #1042', 'أوردر جديد #1042')}</b><small>{tr(lang, 'Confirmed on WhatsApp', 'اتأكد على واتساب')}</small></div></div><div className="pw-float f2"><span className="pw-fdot b" /><div><b>{tr(lang, 'Cart recovered', 'سلة اتسترجعت')}</b><small>{tr(lang, 'Sample data', 'بيانات تجريبية')}</small></div></div></div>
         </div>
       </section>
-      <section className="pw-logos"><p>{tr(lang, 'Stores & websites built by the 4Pixels team', 'متاجر ومواقع من تنفيذ فريق 4Pixels')}</p><div>{['TETIANO', 'MOON', 'ERWANA', 'N.S HOME', 'THARAA', 'LAMSA'].map(n => <span key={n}>{n}</span>)}</div></section>
+      <section className="pw-logos"><p>{tr(lang, 'Stores & websites built by the 4Pixels team', 'متاجر ومواقع من تنفيذ فريق 4Pixels')}</p><div>{BRANDS.map(n => <button key={n} className="pw-brand" onClick={() => setCase(n)}>{n}</button>)}</div></section>
+      {caseBrand && <BrandCase lang={lang} name={caseBrand} close={() => setCase('')} />}
       <section className="pw-sec">
-        <div className="pw-sec-head"><Eyebrow>{tr(lang, 'Connections', 'الربط')}</Eyebrow><h2>{tr(lang, 'Your tools stay connected. Your customer context stays together.', 'أدواتك متصلة، وسياق عميلك في مكان واحد.')}</h2><p>{tr(lang, 'Every channel has a clear job, while 4Pixels keeps the order, the customer and the next action visible to the whole team.', 'كل قناة ليها دور واضح، و4Pixels بيخلي الأوردر والعميل والخطوة الجاية ظاهرين للفريق كله.')}</p></div>
-        <div className="pw-grid4">{[['shopify', 'Shopify', 'Orders, customers and products stay in sync.', 'الأوردرات والعملاء والمنتجات متزامنة دايماً.'], ['orders', 'Easy Order', 'Create orders from inside the conversation.', 'اعمل أوردر من جوه المحادثة نفسها.'], ['templates', 'Marketing', 'Campaigns, offers and lifecycle follow-up.', 'حملات وعروض ومتابعة دورة حياة العميل.'], ['sms', 'SMS', 'Order updates and controlled SMS campaigns.', 'تحديثات الأوردرات وحملات SMS منظمة.']].map(([ic, t, d, ard]) => <div className="pw-card" key={t}><span className="pw-ic"><I n={ic} size={20} /></span><h3>{t}</h3><p>{tr(lang, d, ard)}</p></div>)}</div>
+        <div className="pw-sec-head pw-compact"><Eyebrow>{tr(lang, 'Connections', 'الربط')}</Eyebrow><h2>{tr(lang, 'Your tools stay connected.', 'أدواتك متصلة ببعض.')}</h2><p>{tr(lang, 'Order, customer and next step, visible to the whole team.', 'الأوردر والعميل والخطوة الجاية ظاهرين للفريق كله.')}</p></div>
+        <div className="pw-grid4">{[['shopify', 'Shopify', 'Orders and customers in sync.', 'الأوردرات والعملاء متزامنة.'], ['orders', 'Easy Order', 'Create orders inside the chat.', 'اعمل أوردر من جوه الشات.'], ['templates', 'Marketing', 'Campaigns and offers.', 'حملات وعروض.'], ['sms', 'SMS', 'Order updates and SMS campaigns.', 'تحديثات الأوردرات وحملات SMS.']].map(([ic, t, d, ard]) => <div className="pw-card" key={t}><span className="pw-ic"><I n={ic} size={20} /></span><h3>{t}</h3><p>{tr(lang, d, ard)}</p></div>)}</div>
       </section>
       <section className="pw-sec pw-alt">
         <div className="pw-sec-head"><Eyebrow>{tr(lang, 'Features', 'المميزات')}</Eyebrow><h2>{tr(lang, 'Practical tools for the work your team already does.', 'أدوات عملية للشغل اللي فريقك بيعمله فعلاً.')}</h2></div>
-        <div className="pw-grid3">{FEATURES.map(([t, d, ic, art, ard]) => <div className="pw-card" key={t}><span className="pw-ic"><I n={ic} size={20} /></span><h3>{tr(lang, t, art)}</h3><p>{tr(lang, d, ard)}</p></div>)}</div>
+        <div className="pw-grid3 pw-feat">{FEATURES.map(([t, d, ic, art, ard], i) => <div className={'pw-card pw-fc t' + i} key={t}><span className="pw-ic"><I n={ic} size={20} /></span><h3>{tr(lang, t, art)}</h3><p>{tr(lang, d, ard)}</p><div className="pw-fv">{FEAT_VIS[i].map(([e, a, k]) => <span key={e} className={'pw-chip ' + k}>{tr(lang, e, a)}</span>)}</div></div>)}</div>
       </section>
       <section className="pw-sec">
         <div className="pw-sec-head"><Eyebrow>{tr(lang, 'How it works', 'إزاي بيشتغل')}</Eyebrow><h2>{tr(lang, 'Clear from the first message to the final result.', 'واضح من أول رسالة لحد النتيجة.')}</h2></div>
@@ -140,6 +150,29 @@ function SampleToasts({ lang }: { lang: Lang }) {
   }, []);
   if (i < 0) return null;
   return <div className="pw-toast" role="status"><span className="pw-toast-dot" />{tr(lang, TOASTS[i][0], TOASTS[i][1])}</div>;
+}
+
+const BRANDS = ['TETIANO', 'MOON', 'ERWANA', 'N.S HOME', 'THARAA', 'LAMSA'];
+function BrandCase({ lang, name, close }: { lang: Lang; name: string; close: () => void }) {
+  const msgs: [boolean, string, string][] = [
+    [false, 'Hi, where is my order?', 'أهلاً، فين الأوردر بتاعي؟'],
+    [true, 'Hello! Your order is on its way and arrives tomorrow.', 'أهلاً! الأوردر في الطريق وهيوصل بكرة.'],
+    [false, 'Great, thank you!', 'تمام، شكراً!'],
+  ];
+  const res: [string, string, string][] = [['XX%', 'Faster replies', 'ردود أسرع'], ['XX', 'Orders confirmed on WhatsApp', 'أوردرات اتأكدت على واتساب'], ['XX%', 'Recovered carts', 'سلات مسترجعة']];
+  return (
+    <div className="pw-modal-bg" onClick={close}>
+      <div className="pw-modal" onClick={e => e.stopPropagation()} role="dialog">
+        <button className="pw-modal-x" onClick={close} aria-label="Close">×</button>
+        <div className="pw-modal-head"><span className="pw-brand pw-brand-lg">{name}</span><span className="pw-sample-tag">{tr(lang, 'Sample, to be replaced with the real case', 'عينة، هتتبدل بالحالة الحقيقية')}</span></div>
+        <h3>{tr(lang, 'Sample chat', 'شات تجريبي')}</h3>
+        <div className="pw-mchat">{msgs.map(([me, e, a], i) => <div key={i} className={'pw-bub ' + (me ? 'me' : '')}>{tr(lang, e, a)}</div>)}</div>
+        <h3>{tr(lang, 'Result', 'النتيجة')}</h3>
+        <div className="pw-mres">{res.map(([n, e, a]) => <div key={e}><b>{n}</b><small>{tr(lang, e, a)}</small></div>)}</div>
+        <p className="pw-modal-note">{tr(lang, 'Placeholder numbers (XX) will be replaced with the real results.', 'الأرقام (XX) مكان مؤقت وهتتبدل بالنتائج الحقيقية.')}</p>
+      </div>
+    </div>
+  );
 }
 
 function CTA(_p: { lang: Lang; go: (p: string) => void }) {
