@@ -267,7 +267,7 @@ export function ChatPage({ lang, showToast }: P) {
             <div className="row-between"><h2 className="h2">Chats</h2><span className="muted small">{chats.length} chats · {chats.filter(o => unread(o) > 0).length} unread</span></div>
             <div className="seg full">{['All', 'WhatsApp', 'Instagram', 'Messenger'].map(n => <button key={n} className={chan === n ? 'on' : ''} onClick={() => setChan(n)}>{n}</button>)}</div>
             <input className="inp" placeholder="Search name, phone or message" value={q} onChange={e => setQ(e.target.value)} />
-            <div className="pill-row scroll">{['All', 'Unreplied', 'Not contacted', 'Unread', 'Follow-up'].map(f => <button key={f} className={`pill${filter === f ? ' on' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
+            <div className="pill-row cf-row">{['All', 'Unreplied', 'Not contacted', 'Unread', 'Follow-up'].map(f => <button key={f} className={`pill cf-${f.toLowerCase().replace(' ', '-')}${filter === f ? ' on' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
           </div>
           <div className="conv-scroll">
             {list.map(o => (
