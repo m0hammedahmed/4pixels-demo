@@ -1209,3 +1209,9 @@ table.data tbody tr:hover { background: #f1f5f9; }
 .dash-kpis .kpi{display:flex;flex-direction:column;justify-content:center;min-height:96px}
 @media(max-width:1080px){.dash-kpis{grid-template-columns:repeat(3,1fr)!important}}
 @media(max-width:700px){.dash-kpis{grid-template-columns:repeat(2,1fr)!important}.dash-kpis .kpi{min-height:82px}.dash-kpis>:last-child:nth-child(odd){grid-column:1/-1!important}}
+.dash-kpis .kpi.k-gold:not(.dark):not(.blue) .k-t::before{background:#d97706}
+.dash-kpis .kpi.k-green:not(.dark):not(.blue) .k-t::before{background:#16a34a}
+.dash-kpis .kpi.k-blue:not(.dark):not(.blue) .k-t::before{background:#0284c7}
+.dash-kpis .kpi.k-orange:not(.dark):not(.blue) .k-t::before{background:#ea580c}
+.dash-kpis .kpi.k-purple:not(.dark):not(.blue) .k-t::before{background:#8b5cf6}
+.dash-kpis .kpi.k-red:not(.dark):not(.blue) .k-t::before{background:#e11d48}
